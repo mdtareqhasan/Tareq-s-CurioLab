@@ -34,7 +34,6 @@
     { "source": "/cheatsheets/:id", "destination": "/#/cheatsheets/:id" },
     { "source": "/course/:slug", "destination": "/#/course/:slug" },
     { "source": "/lesson/:course/:slug", "destination": "/#/lesson/:course/:slug" },
-    { "source": "/lesson/:course/:slug/:step", "destination": "/#/lesson/:course/:slug/:step" },
-    { "source": "/:slug/:step", "destination": "/#/:slug/:step" }
+    { "source": "/lesson/:course/:slug/:step", "destination": "/#/lesson/:course/:slug/:step" }
   ]
 }
