@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Diagram styles — SVG typography, nodes, and animation
+   The figures are shaded isometric illustrations: soft elliptical shadows,
+   three-face prisms with distinct top / left / right tones, and cylindrical
+   databases with a gradient sheen. Colours come from CSS variables so the
+   artwork follows the active theme.
+   ========================================================================== */
+
+.stage__canvas svg {
+  font-family: var(--font);
+}
+
+.diagram .lbl {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.diagram .lbl.big {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.diagram .lbl.warn {
+  fill: var(--rust);
+}
+
+.diagram .sub {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--muted-2);
+}
+
+/* Labels that sit on top of the artwork get a soft halo so they stay legible
+   even when a wire or another shape runs underneath them. */
+.diagram .lbl--on-top,
+.diagram .sub--on-top {
+  paint-order: stroke fill;
+  stroke: var(--card-2);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+/* A label printed on a shaded face needs a contrasting ink, not a halo. */
+.diagram .lbl--on-face {
+  fill: var(--ink);
+  font-size: 12px;
+}
+
+.diagram .sub--on-face {
+  fill: var(--muted-2);
+  font-size: 9.5px;
+}
+
+.diagram .tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--muted);
+}
+
+.diagram .tag.hit {
+  fill: var(--tone-green-ink);
+}
+
+.diagram .tag.miss {
+  fill: var(--rust);
+}
+
+/* A quantity label sitting over the artwork */
+.diagram .tag--volt {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--ink);
+  paint-order: stroke fill;
+  stroke: var(--card-2);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.diagram .mono,
+.diagram .mono-lbl {
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.diagram .mono-lbl {
+  font-size: 10.5px;
+  fill: var(--muted-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diagram .mono.tiny {
+  font-size: 10px;
+  fill: var(--muted-2);
+}
+
+.diagram .node rect,
+.diagram .node path {
+  transition: fill var(--dur) var(--ease);
+}
+
+/* --------------------------------------------------------------------------
+   Isometric illustration pieces
+   -------------------------------------------------------------------------- */
+
+/* Soft contact shadow under every solid form */
+.diagram .shadow {
+  fill: var(--stroke);
+  opacity: 0.1;
+}
+
+:root[data-theme="dark"] .diagram .shadow {
+  opacity: 0.34;
+}
+
+/* Face tones for the three faces of an isometric block */
+.diagram .face-top {
+  fill: var(--face-top, var(--green-2));
+}
+
+.diagram .face-left {
+  fill: var(--face-left, var(--green-3));
+}
+
+.diagram .face-right {
+  fill: var(--face-right, var(--tone-green));
+}
+
+.diagram .face-line {
+  fill: none;
+  stroke: var(--stroke);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+/* The cylinder body of a database */
+.diagram .db-body {
+  fill: var(--db-body, var(--violet));
+}
+
+.diagram .db-top {
+  fill: var(--db-top, var(--violet-tile));
+}
+
+/* The horizontal highlight on a cylinder */
+.diagram .db-sheen {
+  fill: #ffffff;
+  opacity: 0.28;
+}
+
+:root[data-theme="dark"] .diagram .db-sheen {
+  opacity: 0.1;
+}
+
+/* People / actors */
+.diagram .person-body {
+  fill: var(--person-body, var(--green-2));
+}
+
+.diagram .person-head {
+  fill: var(--person-head, var(--orange));
+}
+
+/* Screen / display glass */
+.diagram .screen {
+  fill: var(--screen, var(--green-tile));
+}
+
+.diagram .screen-glare {
+  fill: #ffffff;
+  opacity: 0.3;
+}
+
+/* --------------------------------------------------------------------------
+   Animation
+   -------------------------------------------------------------------------- */
+
+/* Wires animate their dash offset so flow reads as movement */
+.diagram .wire {
+  stroke-dasharray: 0;
+  transition: stroke var(--dur) var(--ease);
+}
+
+/* The travelling pulse dot */
+.diagram .flow-dot {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--green-3) 60%, transparent));
+  offset-rotate: 0deg;
+  animation: flow-travel 2.4s linear infinite;
+}
+
+/* Without `offset-path` the dot cannot be placed along its wire, so hide it
+   rather than leaving it parked in the corner of the scene. */
+@supports not (offset-path: path("M 0 0")) {
+  .diagram .flow-dot {
+    display: none;
+  }
+}
+
+@keyframes flow-travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Animated dashed link (partition, leakage) */
+.diagram .broken {
+  animation: dash-move 1.4s linear infinite;
+}
+
+@keyframes dash-move {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Steam rising off a hot component */
+.diagram .steam {
+  animation: steam-rise 2.2s ease-in-out infinite;
+  opacity: 0.75;
+}
+
+.diagram .steam:nth-of-type(2) {
+  animation-delay: 0.35s;
+}
+
+.diagram .steam:nth-of-type(3) {
+  animation-delay: 0.7s;
+}
+
+.diagram .steam:nth-of-type(4) {
+  animation-delay: 1.05s;
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleY(0.7);
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.15);
+  }
+}
+
+/* A lit lamp glows */
+.diagram .bulb {
+  animation: bulb-glow 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  }
+  50% {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--green-3) 70%, transparent));
+  }
+}
+
+/* Health indicator blink */
+.diagram .health circle {
+  animation: health-blink 2s ease-in-out infinite;
+}
+
+@keyframes health-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The saturation warning pulses gently */
+.diagram .sat {
+  animation: sat-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sat-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* A blinking "error" marker on a failing node */
+.diagram .cross {
+  animation: sat-pulse 1.8s ease-in-out infinite;
+}
+
+/* Node hover lift */
+.diagram .node:hover .face-line,
+.diagram .node:hover .db-outline {
+  filter: drop-shadow(1.5px 2.5px 0 var(--drop));
+}
+
+/* Step transition: fade the diagram as the step changes */
+.stage__canvas.swapping svg {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.stage__canvas svg {
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+/* Pause button freezes the traffic animation */
+body.is-paused .diagram .flow-dot,
+body.is-paused .diagram .broken,
+body.is-paused .diagram .steam,
+body.is-paused .diagram .bulb {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram .flow-dot,
+  .diagram .broken,
+  .diagram .steam,
+  .diagram .bulb,
+  .diagram .health circle,
+  .diagram .sat,
+  .diagram .cross {
+    animation: none !important;
+  }
+
+  .stage__canvas svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Practice, Blueprints and Cheatsheets hubs
+   --------------------------------------------------------------------------
+   Reproduced from the reference stylesheet (Designed to Scale, Dilum Sanjaya)
+   and scoped to .sd-hub so it cannot affect the rest of this site. The design
+   tokens come from styles/sd.css.
+   ========================================================================== */
+
+.sd-hub {
+  min-height: 100%;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings:
+    "calt" 0,
+    "liga" 0;
+}
+
+.sd-hub :where(a, button):focus-visible {
+  outline: 2px solid var(--stroke-hi);
+  outline-offset: 2px;
+}
+
+.sd-hub .i {
+  flex: none;
+  display: block;
+}
+
+.sd-hub .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.sd-hub .eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sd-hub .tag {
+  border: 1.3px solid var(--stroke-2);
+  height: 25px;
+  box-shadow:
+    inset 0 1px 0 var(--a-5),
+    0 1.5px 0 var(--drop-2);
+  border-radius: 13px;
+  align-items: center;
+  gap: 7px;
+  padding-block: 0;
+  padding-inline: 10px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+}
+
+.sd-hub .tag--sand {
+  background: var(--c-f6e6c9);
+}
+
+.sd-hub .tag--violet {
+  background: var(--violet);
+}
+
+.sd-hub .tag--mint {
+  background: var(--mint);
+}
+
+/* ---- icons in tinted tiles and folder glyphs ---------------------------- */
+
+.sd-hub .tile {
+  border: 1.3px solid var(--stroke);
+  background: var(--c-fbf7f1);
+  width: 28px;
+  height: 28px;
+  box-shadow: 1px 1.5px 0 var(--drop);
+  border-radius: 8px;
+  flex: none;
+  place-items: center;
+  display: grid;
+}
+
+.sd-hub .tile--blue {
+  background: var(--c-d6e5f6);
+}
+
+.sd-hub .tile--orange {
+  background: var(--orange);
+}
+
+.sd-hub .tile--violet {
+  background: var(--violet);
+}
+
+.sd-hub .tile--green {
+  background: var(--green);
+}
+
+.sd-hub .tile--sand {
+  background: var(--c-f6e6c9);
+}
+
+.sd-hub .tile--red {
+  background: var(--c-f8d5cf);
+}
+
+.sd-hub .tile--amber {
+  background: var(--c-fbe5bd);
+}
+
+html[data-theme="dark"] .sd-hub .tile {
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .sd-hub .tile--blue {
+  border-color: var(--tone-blue);
+  color: var(--tone-blue-ink);
+}
+
+html[data-theme="dark"] .sd-hub .tile--orange {
+  border-color: var(--tone-orange);
+  color: var(--tone-orange-ink);
+}
+
+html[data-theme="dark"] .sd-hub .tile--violet {
+  border-color: var(--tone-violet);
+  color: var(--tone-violet-ink);
+}
+
+html[data-theme="dark"] .sd-hub .tile--green {
+  border-color: var(--tone-green);
+  color: var(--tone-green-ink);
+}
+
+html[data-theme="dark"] .sd-hub .tile--sand,
+html[data-theme="dark"] .sd-hub .tile--amber {
+  border-color: var(--tone-amber);
+  color: var(--tone-amber-ink);
+}
+
+html[data-theme="dark"] .sd-hub .tile--red {
+  border-color: var(--tone-red);
+  color: var(--tone-red-ink);
+}
+
+.sd-hub .folder {
+  flex: none;
+  margin-inline-end: 11px;
+}
+
+.sd-hub .folder path {
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+}
+
+.sd-hub .folder__lip {
+  fill: none;
+}
+
+.sd-hub .folder--sand path {
+  fill: var(--c-d5b07a);
+  stroke: var(--c-a4824e);
+}
+
+.sd-hub .folder--violet path {
+  fill: var(--c-7c63d0);
+  stroke: var(--c-5a43a6);
+}
+
+.sd-hub .folder--green path {
+  fill: var(--c-3fa456);
+  stroke: var(--c-2a7a3d);
+}
+
+.sd-hub .folder--orange path {
+  fill: var(--c-e8834d);
+  stroke: var(--c-b8602f);
+}
+
+.sd-hub .folder--blue path {
+  fill: var(--c-2f86ce);
+  stroke: var(--c-1f63a0);
+}
+
+.sd-hub .folder--teal path {
+  fill: var(--c-2a9d8f);
+  stroke: var(--c-1d7066);
+}
+
+.sd-hub .folder--rose path {
+  fill: var(--c-d9577a);
+  stroke: var(--c-a83a58);
+}
+
+.sd-hub .folder--slate path {
+  fill: var(--c-64728a);
+  stroke: var(--c-434e61);
+}
+
+.sd-hub .folder--olive path {
+  fill: var(--c-8c9a3c);
+  stroke: var(--c-626d26);
+}
+
+.sd-hub .folder .folder__lip {
+  stroke-opacity: 0.55;
+}
+
+/* ---- page frame -------------------------------------------------------- */
+
+/* The hub pages take the whole width, as they do in the reference: the course
+   sidebar is dropped and the body grid becomes a single column. */
+html[data-section] .body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-section] .sidebar {
+  display: none;
+}
+
+.sd-hub .pg {
+  padding: 20px 28px 44px;
+}
+
+.sd-hub .pg__head {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 18px;
+  display: flex;
+}
+
+.sd-hub .pg__crumb {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.sd-hub .pg__title {
+  letter-spacing: -0.015em;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.12;
+  display: flex;
+}
+
+.sd-hub .pg__sub {
+  max-width: 96ch;
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sd-hub .pg__tags {
+  flex: none;
+  gap: 9px;
+  display: flex;
+}
+
+.sd-hub .pg-sec {
+  margin-top: 22px;
+}
+
+.sd-hub .pg-sec__head {
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  display: flex;
+}
+
+.sd-hub .pg-sec__title {
+  letter-spacing: -0.01em;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sd-hub .pg-sec__note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---- practice cards ---------------------------------------------------- */
+
+.sd-hub .pr-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  display: grid;
+}
+
+.sd-hub .pr-card {
+  min-height: 116px;
+  color: var(--ink);
+  background: var(--paper-2);
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 16px 12px;
+  text-decoration: none;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s,
+    border-color 0.18s;
+  display: flex;
+}
+
+.sd-hub .pr-card:hover {
+  border-color: var(--stroke-hi);
+  box-shadow: 2.5px 3.5px 0 var(--drop);
+  transform: translate(-1px, -2px);
+}
+
+.sd-hub .pr-card__title {
+  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sd-hub .pr-card__blurb {
+  color: var(--muted);
+  font-size: 12.2px;
+  line-height: 1.5;
+}
+
+.sd-hub .pr-card__foot {
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 7px;
+  display: flex;
+}
+
+.sd-hub .pr-card__meta {
+  color: var(--ink-2);
+  margin-inline-end: auto;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sd-hub .pr-card__status {
+  border: 1.2px solid var(--stroke-2);
+  background: var(--c-fbf7f1);
+  border-radius: 10px;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+}
+
+.sd-hub .pr-card__status.is-done {
+  border-color: var(--c-1f3b1c);
+  background: var(--c-a6d38b);
+  color: var(--c-12240f);
+}
+
+/* ---- blueprint cards --------------------------------------------------- */
+
+.sd-hub .bp-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  display: grid;
+}
+
+.sd-hub .bp-tile {
+  min-height: 148px;
+  color: var(--ink);
+  background: var(--paper-2);
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 16px 13px;
+  text-decoration: none;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s,
+    border-color 0.18s;
+  display: flex;
+}
+
+.sd-hub a.bp-tile:hover {
+  border-color: var(--stroke-hi);
+  box-shadow: 2.5px 3.5px 0 var(--drop);
+  transform: translate(-1px, -2px);
+}
+
+.sd-hub .bp-tile__top {
+  align-items: center;
+  gap: 11px;
+  display: flex;
+}
+
+.sd-hub .bp-tile__title {
+  letter-spacing: -0.01em;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sd-hub .bp-tile__blurb {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.sd-hub .bp-tile__foot {
+  color: var(--ink-2);
+  align-items: center;
+  gap: 11px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+}
+
+.sd-hub .bp-tile__meta {
+  flex: 1;
+}
+
+.sd-hub .bp-tile__range {
+  align-items: center;
+  gap: 3px;
+  display: inline-flex;
+}
+
+.sd-hub .bp-tile__range i {
+  background: var(--muted-2);
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+}
+
+.sd-hub .bp-tile__range i:nth-child(2) {
+  width: 6px;
+  height: 6px;
+}
+
+.sd-hub .bp-tile__range i:nth-child(3) {
+  width: 7px;
+  height: 7px;
+}
+
+.sd-hub .bp-tile__range i:nth-child(4) {
+  width: 8px;
+  height: 8px;
+}
+
+.sd-hub .bp-tile__range i:nth-child(5) {
+  width: 9px;
+  height: 9px;
+}
+
+.sd-hub .bp-tile__range i:nth-child(n + 6) {
+  width: 11px;
+  height: 11px;
+}
+
+.sd-hub .bp-tile__range i.is-end {
+  background: var(--ink);
+}
+
+/* ---- cheatsheet cards -------------------------------------------------- */
+
+.sd-hub .cs-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  display: grid;
+}
+
+.sd-hub .cs-group {
+  margin: 22px 0 10px;
+}
+
+.sd-hub .cs-tile {
+  text-align: start;
+  min-height: 132px;
+  color: var(--ink);
+  background: var(--paper-2);
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 16px 13px;
+  text-decoration: none;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s,
+    border-color 0.18s;
+  display: flex;
+  position: relative;
+}
+
+.sd-hub a.cs-tile:hover {
+  border-color: var(--stroke-hi);
+  box-shadow: 2.5px 3.5px 0 var(--drop);
+  transform: translate(-1px, -2px);
+}
+
+.sd-hub .cs-tile__top {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+}
+
+.sd-hub .cs-tile__top .folder {
+  margin: 0;
+}
+
+.sd-hub .cs-tile__title {
+  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sd-hub .cs-tile__about {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sd-hub .cs-tile__foot {
+  color: var(--ink-2);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+}
+
+/* ---- responsive -------------------------------------------------------- */
+
+:root[data-layout="stack"] .sd-hub .pr-grid,
+:root[data-layout="stack"] .sd-hub .bp-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-layout="stack"] .sd-hub .cs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-layout="stack"] .sd-hub .pg {
+  padding: 18px 16px 28px;
+}
+
+:root[data-layout="stack"] .sd-hub .pg__head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+:root[data-layout="stack"] .sd-hub .pg__title {
+  font-size: clamp(24px, 6.6vw, 30px);
+}
+
+:root[data-layout="stack"] .sd-hub .pg__tags {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:root[data-layout="stack"] .sd-hub .pg-sec__head {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+
+:root[data-layout="stack"] .sd-hub .pg-sec__note {
+  flex-basis: 100%;
+}
+
+:root[data-layout="stack"] .sd-hub .pr-card,
+:root[data-layout="stack"] .sd-hub .bp-tile,
+:root[data-layout="stack"] .sd-hub .cs-tile {
+  min-height: 0;
+}
+
+@media (width <= 639px) {
+  :root[data-layout="stack"] .sd-hub .pr-grid,
+  :root[data-layout="stack"] .sd-hub .bp-grid,
+  :root[data-layout="stack"] .sd-hub .cs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

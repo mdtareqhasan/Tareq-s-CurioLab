@@ -1,0 +1,2686 @@
+﻿/* ==========================================================================
+   System Design lesson sheet
+   --------------------------------------------------------------------------
+   Reproduced from the reference stylesheet (Designed to Scale, Dilum Sanjaya)
+   and scoped to #view-lesson so it cannot affect the other courses.
+   Keyframes are renamed sd-* to avoid clashing with the site's animations.
+   ========================================================================== */
+
+
+#view-lesson {
+  --paper: #f4ebe0;
+  --paper-2: #f7efe4;
+  --sheet: #f9f2e8;
+  --card: #f8f0e6;
+  --card-2: #f6eee3;
+  --line: #ddd3c5;
+  --line-soft: #e6ddd0;
+  --line-strong: #c6bbac;
+  --edge: #46413b;
+  --ink: #1d1b18;
+  --ink-2: #2b2723;
+  --muted: #5b554d;
+  --muted-2: #766f66;
+  --green: #cfe3b2;
+  --green-2: #b2d491;
+  --green-3: #7fc278;
+  --green-tile: #e8efd9;
+  --green-tile-line: #c9d6b3;
+  --violet: #e7ddf5;
+  --violet-tile: #ebe3f1;
+  --violet-tile-line: #d5c8e2;
+  --orange: #fcdcbd;
+  --mint: #dff0de;
+  --rust: #d0683a;
+  --rust-2: #d97a4f;
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --card-shadow:
+    inset 0 1px 0 var(--a-27), 0 1px 0 var(--a-28),
+    0 10px 22px -16px var(--a-29);
+  --radius: 12px;
+  --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+
+  /* --- Type scale -------------------------------------------------------
+     One knob per role, so the whole sheet can be re-sized as a system
+     rather than by nudging fifty font-size declarations. `--fs-*` are the
+     rendered sizes; `--lh-*` the matching line-heights. The diagram uses
+     its own scale (`--svg-*`) because SVG text is sized in scene units
+     and then scaled by the camera fit.
+     -------------------------------------------------------------------- */
+  --fs-display: 43px; /* lesson title */
+  --fs-sub: 17.5px; /* lesson subtitle */
+  --fs-h2: 25px; /* guide step title */
+  --fs-body: 16.5px; /* guide prose */
+  --fs-small: 14px; /* secondary prose */
+  --fs-micro: 12.5px; /* captions, legends, hints */
+  --fs-label: 13.5px; /* eyebrow / section labels */
+  --fs-chip-label: 11.5px; /* HUD chip captions */
+  --fs-chip-value: 19px; /* HUD chip numbers */
+  --fs-btn: 15.5px; /* buttons */
+  --fs-tag: 14px; /* pill tags */
+
+  --lh-display: 1.1;
+  --lh-h2: 1.24;
+  --lh-body: 1.68;
+
+  /* Diagram text: scene units. Raised from the engine defaults
+     (10.5 / 13 / 13.5) so labels survive the camera fit-down. */
+  --svg-label: 12.4px; /* small pill labels — orders, customers */
+  --svg-name: 16px; /* entity names — Orders, Couriers */
+  --svg-hud: 13.5px; /* in-diagram HUD text */
+
+  /* Raised-contrast ink ramp. The muted tones sit closer to the body
+     ink so secondary text stays legible against the paper surfaces. */
+  --ink-contrast: #12100d;
+  --muted-contrast: #4e4841;
+  --muted-2-contrast: #635c53;
+  --hairline: rgba(29, 27, 24, 0.16);
+  --hairline-soft: rgba(29, 27, 24, 0.09);
+  --scrim: rgba(255, 255, 255, 0.5);
+  --scrim-soft: rgba(255, 255, 255, 0.26);
+  color-scheme: light;
+  --drop: var(--ink);
+  --drop-2: var(--ink-2);
+  --stroke: var(--ink);
+  --stroke-2: var(--ink-2);
+  --stroke-on: var(--ink);
+  --stroke-hi: var(--ink);
+  --dot-edge: var(--ink);
+  --wire: var(--ink);
+  --c-12240f: #12240f;
+  --c-1d7066: #1d7066;
+  --c-1f3b1c: #1f3b1c;
+  --c-1f63a0: #1f63a0;
+  --c-24521c: #24521c;
+  --c-2a7a3d: #2a7a3d;
+  --c-2a9d8f: #2a9d8f;
+  --c-2f86ce: #2f86ce;
+  --c-2f8a43: #2f8a43;
+  --c-3f8f4e: #3f8f4e;
+  --c-3fa456: #3fa456;
+  --c-434e61: #434e61;
+  --c-4caf50: #4caf50;
+  --c-5a43a6: #5a43a6;
+  --c-5c564e: #5c564e;
+  --c-5d564e: #5d564e;
+  --c-5f584f: #5f584f;
+  --c-5fae57: #5fae57;
+  --c-626d26: #626d26;
+  --c-64728a: #64728a;
+  --c-6d4a0c: #6d4a0c;
+  --c-7c63d0: #7c63d0;
+  --c-7d241d: #7d241d;
+  --c-8c9a3c: #8c9a3c;
+  --c-8f2a22: #8f2a22;
+  --c-8f8478: #8f8478;
+  --c-8f877c: #8f877c;
+  --c-8f887e: #8f887e;
+  --c-9a9286: #9a9286;
+  --c-a4824e: #a4824e;
+  --c-a5650c: #a5650c;
+  --c-a69d91: #a69d91;
+  --c-a6d38b: #a6d38b;
+  --c-a83a58: #a83a58;
+  --c-b0a698: #b0a698;
+  --c-b6ac9f: #b6ac9f;
+  --c-b8602f: #b8602f;
+  --c-b9b0a3: #b9b0a3;
+  --c-bdb4a8: #bdb4a8;
+  --c-bddb9e: #bddb9e;
+  --c-c0392b: #c0392b;
+  --c-c5bcb0: #c5bcb0;
+  --c-cde6ba: #cde6ba;
+  --c-d5b07a: #d5b07a;
+  --c-d6e5f6: #d6e5f6;
+  --c-d9577a: #d9577a;
+  --c-dcefd2: #dcefd2;
+  --c-e3ae3c: #e3ae3c;
+  --c-e5534b: #e5534b;
+  --c-e7efd9: #e7efd9;
+  --c-e8834d: #e8834d;
+  --c-e8a33a: #e8a33a;
+  --c-ebbcb3: #ebbcb3;
+  --c-eef3e2: #eef3e2;
+  --c-f1e8db: #f1e8db;
+  --c-f3eadd: #f3eadd;
+  --c-f6cfc7: #f6cfc7;
+  --c-f6e6c9: #f6e6c9;
+  --c-f8d5cf: #f8d5cf;
+  --c-faf3e9: #faf3e9;
+  --c-fbe5bd: #fbe5bd;
+  --c-fbebe7: #fbebe7;
+  --c-fbf6ef: #fbf6ef;
+  --c-fbf7f1: #fbf7f1;
+  --c-fde3a7: #fde3a7;
+  --c-ffffff: #fff;
+  --a-1: #ffffff8c;
+  --a-2: #ffffff3d;
+  --a-3: #ffffff2e;
+  --a-4: #fff0;
+  --a-5: #fff9;
+  --a-6: #503c2360;
+  --a-7: #1d1b18e6;
+  --a-8: #b2d491cc;
+  --a-9: #faf5ee9e;
+  --a-10: #ffffffb3;
+  --a-11: #503c2314;
+  --a-12: #fffcf7f2;
+  --a-13: #fffc;
+  --a-14: #503c230d;
+  --a-15: #fbf7f1eb;
+  --a-16: #7fc27800;
+  --a-17: #7fc2788c;
+  --a-18: #7fc2781f;
+  --a-19: #b2d491a6;
+  --a-20: #3a2c1c3d;
+  --a-21: #3c281499;
+  --a-22: #ffffff73;
+  --a-23: #3c281473;
+  --a-24: #3c28148c;
+  --a-25: #1d1b1859;
+  --a-26: #b2d491e6;
+  --a-27: #ffffffa6;
+  --a-28: #503c230f;
+  --a-29: #503c2359;
+}
+html[data-theme="dark"] #view-lesson {
+  --lightningcss-light: ;
+  --lightningcss-dark: initial;
+  color-scheme: dark;
+  --paper: #0b0c11;
+  --paper-2: #101116;
+  --sheet: #111318;
+  --card: #121419;
+  --card-2: #0f1015;
+  --line: #23262d;
+  --line-soft: #1b1d23;
+  --line-strong: #343740;
+  --edge: #9a9da6;
+  --ink: #f2f3f5;
+  --ink-2: #dcdee3;
+  --muted: #a6a9b2;
+  --muted-2: #868a94;
+  --green: #1a3320;
+  --green-2: #3f9a4d;
+  --green-3: #62d26f;
+  --green-tile: #13231a;
+  --green-tile-line: #2c5334;
+  --violet: #2a2543;
+  --violet-tile: #1b192b;
+  --violet-tile-line: #3f3961;
+  --orange: #382a1c;
+  --mint: #15281c;
+  --rust: #e8834d;
+  --rust-2: #f0935f;
+  --drop: #0000008c;
+  --drop-2: #0006;
+  --stroke: #6a6e7b;
+  --stroke-2: #5a5e6a;
+  --stroke-on: #62d26f;
+  --stroke-hi: #a9adb8;
+  --dot-edge: #0b0c11;
+  --wire: #dfe2e8;
+  --c-12240f: #f2fff1;
+  --c-1d7066: #1d7066;
+  --c-1f3b1c: #62d26f;
+  --c-1f63a0: #1f63a0;
+  --c-24521c: #a8e6ae;
+  --c-2a7a3d: #2a7a3d;
+  --c-2a9d8f: #2a9d8f;
+  --c-2f86ce: #2f86ce;
+  --c-2f8a43: #5cc86b;
+  --c-3f8f4e: #5cc86b;
+  --c-3fa456: #3fa456;
+  --c-434e61: #434e61;
+  --c-4caf50: #4caf50;
+  --c-5a43a6: #5a43a6;
+  --c-5c564e: #adb0b8;
+  --c-5d564e: #adafb7;
+  --c-5f584f: #abaeb6;
+  --c-5fae57: #5fae57;
+  --c-626d26: #626d26;
+  --c-64728a: #64728a;
+  --c-6d4a0c: #f3cf86;
+  --c-7c63d0: #7c63d0;
+  --c-7d241d: #ff9c93;
+  --c-8c9a3c: #8c9a3c;
+  --c-8f2a22: #ff9c93;
+  --c-8f8478: #666a76;
+  --c-8f877c: #7e838f;
+  --c-8f887e: #7d828e;
+  --c-9a9286: #757986;
+  --c-a4824e: #a4824e;
+  --c-a5650c: #f0b455;
+  --c-a69d91: #3f4452;
+  --c-a6d38b: #2f8f40;
+  --c-a83a58: #a83a58;
+  --c-b0a698: #3b3f4d;
+  --c-b6ac9f: #3a3d47;
+  --c-b8602f: #b8602f;
+  --c-b9b0a3: #363a46;
+  --c-bdb4a8: #343844;
+  --c-bddb9e: #4fb85e;
+  --c-c0392b: #f0685f;
+  --c-c5bcb0: #3a3d47;
+  --c-cde6ba: #245c2f;
+  --c-d5b07a: #d5b07a;
+  --c-d6e5f6: #17263a;
+  --c-d9577a: #d9577a;
+  --c-dcefd2: #17301d;
+  --c-e3ae3c: #e3ae3c;
+  --c-e5534b: #e5534b;
+  --c-e7efd9: #1b3221;
+  --c-e8834d: #e8834d;
+  --c-e8a33a: #e8a33a;
+  --c-ebbcb3: #8a3c3d;
+  --c-eef3e2: #16271b;
+  --c-f1e8db: #191b21;
+  --c-f3eadd: #1c1f26;
+  --c-f6cfc7: #44201f;
+  --c-f6e6c9: #27210f;
+  --c-f8d5cf: #2c1619;
+  --c-faf3e9: #0e1015;
+  --c-fbe5bd: #2b2313;
+  --c-fbebe7: #27161a;
+  --c-fbf6ef: #15171c;
+  --c-fbf7f1: #16181e;
+  --c-fde3a7: #5a4a12;
+  --c-ffffff: #1f222a;
+  --a-1: #ffffff06;
+  --a-2: #ffffff04;
+  --a-3: #ffffff03;
+  --a-4: #fff0;
+  --a-5: #ffffff07;
+  --a-6: #000000cf;
+  --a-7: #000000e6;
+  --a-8: #62d26f4d;
+  --a-9: #15161bb3;
+  --a-10: #ffffff08;
+  --a-11: #00000025;
+  --a-12: #1b1d23f2;
+  --a-13: #ffffff09;
+  --a-14: #00000017;
+  --a-15: #16181deb;
+  --a-16: #62d26f00;
+  --a-17: #62d26f8c;
+  --a-18: #62d26f1f;
+  --a-19: #62d26f33;
+  --a-20: #0000009e;
+  --a-21: #000000e6;
+  --a-22: #ffffff05;
+  --a-23: #000000cf;
+  --a-24: #000000e6;
+  --a-25: #000000a1;
+  --a-26: #62d26f73;
+  --a-27: #ffffff07;
+  --a-28: #0000001c;
+  --a-29: #000000a1;
+
+  /* Dark-mode contrast ramp — the muted tones step up toward the body
+     ink so secondary text stays readable on the near-black surfaces. */
+  --ink-contrast: #ffffff;
+  --muted-contrast: #b9bcc4;
+  --muted-2-contrast: #9a9ea7;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-soft: rgba(255, 255, 255, 0.08);
+  --scrim: rgba(255, 255, 255, 0.04);
+  --scrim-soft: rgba(255, 255, 255, 0.02);
+}
+#view-lesson .i {
+  flex: none;
+  display: block;
+}
+#view-lesson .btn-pop {
+  background: var(--green);
+  border: 1.5px solid var(--stroke-on);
+  box-shadow:
+    inset 0 1px 0 var(--a-1),
+    var(--pop-shadow);
+  border-radius: 8px;
+  font-weight: 700;
+}
+#view-lesson .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+#view-lesson .eyebrow {
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--ink-contrast);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+html[data-lang-pending] #view-lesson .window {
+  visibility: hidden;
+}
+html[data-section] #view-lesson .sheet,
+html[data-section] #view-lesson .rail {
+  display: none;
+}
+html[data-section] #view-lesson .page {
+  scrollbar-width: thin;
+  display: block;
+  overflow-y: auto;
+}
+html[data-section][data-layout="desktop"] #view-lesson .sidebar {
+  display: none;
+}
+html[data-section][data-layout="desktop"] #view-lesson .body {
+  grid-template-columns: minmax(0, 1fr);
+}
+#view-lesson .lesson.is-current > a {
+  font-weight: 700;
+}
+#view-lesson .lesson.is-current > a:hover .lesson__title {
+  text-decoration: none;
+}
+#view-lesson .lesson.is-current .lesson__mark {
+  color: var(--ink);
+}
+#view-lesson .progress__head .eyebrow {
+  font-size: 13.5px;
+}
+#view-lesson .check {
+  border: 1.3px solid var(--c-8f877c);
+  background: var(--c-fbf7f1);
+  border-radius: 3px;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 12px;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+  display: grid;
+}
+#view-lesson .check svg {
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.3);
+}
+#view-lesson .check.is-on svg {
+  opacity: 1;
+  transform: none;
+}
+#view-lesson .check.is-on {
+  border-color: var(--c-1f3b1c);
+  background: var(--c-a6d38b);
+  color: var(--c-12240f);
+}
+#view-lesson .check.is-part {
+  background: linear-gradient(90deg, var(--c-cde6ba) 50%, var(--c-fbf7f1) 50%);
+}
+#view-lesson .sheet {
+  background: linear-gradient(var(--a-2), var(--a-4) 220px), var(--sheet);
+  border: 1px solid var(--line);
+  min-height: 0;
+  box-shadow:
+    inset 0 1px 0 var(--a-13),
+    0 1px 0 var(--a-14),
+    0 18px 40px -30px var(--a-6);
+  border-radius: 14px;
+  flex-direction: column;
+  margin-block: 12px 14px;
+  margin-inline: 2px 0;
+  padding: 0 16px 16px;
+  display: flex;
+}
+#view-lesson .lesson-head {
+  padding-block: 18px 0;
+  padding-inline: 18px 2px;
+}
+#view-lesson .lesson-head__row {
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 6px;
+  display: flex;
+}
+#view-lesson .crumb {
+  color: var(--muted-contrast);
+  font-size: 13.6px;
+  font-weight: 500;
+}
+#view-lesson .crumb span {
+  color: var(--muted-2-contrast);
+  margin: 0 4px;
+}
+#view-lesson .title {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  letter-spacing: -0.02em;
+  min-width: 0;
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: var(--lh-display);
+  overflow: hidden;
+  color: var(--ink-contrast);
+}
+#view-lesson .subtitle {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted-contrast);
+  margin-top: 7px;
+  font-size: var(--fs-sub);
+  line-height: 1.45;
+  overflow: hidden;
+}
+#view-lesson .tags {
+  flex: none;
+  gap: 9px;
+  display: flex;
+}
+#view-lesson .tag {
+  border: 1.3px solid var(--stroke-2);
+  height: 28px;
+  box-shadow:
+    inset 0 1px 0 var(--a-5),
+    0 1.5px 0 var(--drop-2);
+  border-radius: 14px;
+  align-items: center;
+  gap: 7px;
+  padding-block: 0;
+  padding-inline: 11px 12px;
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  display: inline-flex;
+}
+#view-lesson .tag--sand {
+  background: var(--c-f6e6c9);
+}
+#view-lesson .tag--violet {
+  background: var(--violet);
+}
+#view-lesson .tag--mint {
+  background: var(--mint);
+}
+#view-lesson .stage {
+  background: var(--c-faf3e9);
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+  position: relative;
+  overflow: hidden;
+}
+#view-lesson .stage__canvas {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  position: absolute;
+  inset: 58px 14px 34px;
+}
+#view-lesson .stage__canvas.is-zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+#view-lesson .stage__canvas.is-dragging {
+  cursor: grabbing;
+}
+#view-lesson .tool[hidden] {
+  display: none !important;
+}
+#view-lesson .stage__canvas.is-zoomed ~ .stage__legend {
+  background: var(--c-faf3e9);
+  border-radius: 8px;
+  margin-inline-start: -6px;
+  padding: 3px 8px;
+}
+#view-lesson .tool--fit {
+  animation: 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) sd-fresh-in;
+}
+#view-lesson .stage-svg {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font);
+  display: block;
+  overflow: visible;
+}
+#view-lesson .stage__hud {
+  top: 12px;
+  z-index: 2;
+  pointer-events: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  display: flex;
+  position: absolute;
+  inset-inline: 12px 210px;
+}
+#view-lesson .chip {
+  border: 1px solid var(--line-strong);
+  background: var(--a-15);
+  min-width: 112px;
+  box-shadow: 0 1px 0 var(--a-11);
+  border-radius: 9px;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 6px 7px;
+  padding-inline: 12px 11px;
+  display: flex;
+  position: relative;
+}
+#view-lesson .chip:before {
+  content: "";
+  inset-inline-start: -1px;
+  background: 0 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+  border-end-start-radius: 0;
+  width: 3px;
+  transition: background 0.4s;
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+}
+#view-lesson .chip[data-level="good"]:before {
+  background: var(--c-4caf50);
+}
+#view-lesson .chip[data-level="warn"]:before {
+  background: var(--c-e8a33a);
+}
+#view-lesson .chip[data-level="bad"]:before {
+  background: var(--c-e5534b);
+}
+#view-lesson .chip__label {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-contrast);
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-chip-label);
+  font-weight: 700;
+  display: flex;
+}
+#view-lesson .chip__value {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-chip-value);
+  font-weight: 800;
+  transition: color 0.4s;
+  overflow: hidden;
+}
+#view-lesson [dir="rtl"] .chip__value {
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+#view-lesson .chip__value.is-swap {
+  animation: 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) sd-value-in;
+}
+@keyframes sd-value-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+#view-lesson .is-fresh {
+  animation: 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) sd-fresh-in;
+}
+@keyframes sd-fresh-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+#view-lesson .chip[data-level="warn"] .chip__value {
+  color: var(--c-a5650c);
+}
+#view-lesson .chip[data-level="bad"] .chip__value {
+  color: var(--c-c0392b);
+}
+#view-lesson .chip.is-changed {
+  animation: 1.5s ease-out sd-chip-flash;
+}
+@keyframes sd-chip-flash {
+  0% {
+    box-shadow: 0 0 0 0 var(--a-16);
+    transform: translateY(0);
+  }
+  15% {
+    box-shadow: 0 0 0 4px var(--a-17);
+    transform: translateY(-2px);
+  }
+  to {
+    box-shadow: 0 0 0 10px var(--a-16);
+    transform: translateY(0);
+  }
+}
+#view-lesson .stage__tools {
+  top: 12px;
+  z-index: 2;
+  gap: 8px;
+  display: flex;
+  position: absolute;
+  inset-inline-end: 12px;
+}
+#view-lesson .tool {
+  border: 1.3px solid var(--stroke-2);
+  background: var(--c-fbf7f1);
+  height: 33px;
+  box-shadow: 0 1.5px 0 var(--drop-2);
+  border-radius: 8px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  font-size: 12.8px;
+  font-weight: 600;
+  display: inline-flex;
+}
+#view-lesson .tool:hover {
+  background: var(--c-ffffff);
+}
+#view-lesson .tool:active {
+  box-shadow: 0 0.5px 0 var(--drop-2);
+  transform: translateY(1px);
+}
+#view-lesson .tool.is-on {
+  background: var(--green);
+}
+#view-lesson .stage__legend {
+  inset-inline-start: 14px;
+  z-index: 2;
+  color: var(--muted-contrast);
+  gap: 18px;
+  font-size: 12.2px;
+  display: flex;
+  position: absolute;
+  bottom: 11px;
+}
+#view-lesson .stage__legend span {
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+#view-lesson .lg-pkt {
+  flex: none;
+}
+#view-lesson .lg {
+  border: 1.4px solid var(--dot-edge);
+  background: #f3b47f;
+  border-radius: 50%;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  font-style: normal;
+  display: inline-grid;
+}
+#view-lesson .lg--heavy {
+  background: #e8834d;
+  border-radius: 3px;
+  width: 12px;
+  height: 12px;
+}
+#view-lesson .lg--res {
+  background: #9fd28f;
+}
+#view-lesson .lg--slow {
+  background: #efb041;
+}
+#view-lesson .lg--mine {
+  background: #b79ce6;
+}
+#view-lesson .lg--write {
+  background: #5d5466;
+  border-radius: 2px;
+}
+#view-lesson .lg--msg {
+  background: #efb041;
+  border-radius: 2.5px;
+}
+#view-lesson .lg--poison {
+  background: #e5534b;
+  border-radius: 2.5px;
+}
+#view-lesson .lg--push {
+  background: #9fd28f;
+}
+#view-lesson .lg--empty {
+  background: #fbf6ef;
+}
+#view-lesson .lg--kill {
+  background: #fde3df;
+  border: 2px solid #c0392b;
+}
+#view-lesson .lg--ping {
+  background: #f4fbef;
+  border: 2px solid #2f8a43;
+}
+#view-lesson .lg--fail {
+  color: #fff;
+  background: #e5534b;
+  border-color: #8f2a22;
+  width: 13px;
+  height: 13px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+#view-lesson .link {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.9px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.5s;
+}
+#view-lesson .link--dashed {
+  stroke-dasharray: 5 4.5;
+}
+#view-lesson .link--off {
+  stroke: var(--c-b0a698);
+  stroke-width: 1.6px;
+  stroke-dasharray: 4 5;
+}
+#view-lesson .link--beat {
+  stroke: var(--c-3fa456);
+  stroke-width: 2px;
+  stroke-dasharray: 1.5 5.5;
+}
+#view-lesson .link--cut {
+  stroke: var(--c-c0392b);
+  stroke-width: 2px;
+  stroke-dasharray: 7 6;
+}
+#view-lesson .pkt {
+  transition: opacity 0.25s;
+}
+#view-lesson .pkt circle,
+#view-lesson .pkt rect {
+  fill: #f3b47f;
+  stroke: var(--dot-edge);
+  stroke-width: 1.5px;
+}
+#view-lesson .pkt--heavy rect {
+  fill: #e8834d;
+  stroke-width: 1.7px;
+}
+#view-lesson .pkt--ping circle {
+  fill: #f4fbef;
+  stroke: #2f8a43;
+  stroke-width: 2.1px;
+}
+#view-lesson .pkt--ping.pkt--back circle {
+  fill: #9fd28f;
+}
+#view-lesson .pkt--slow circle {
+  fill: #efb041;
+}
+#view-lesson .pkt--mine circle {
+  fill: #b79ce6;
+  stroke-width: 1.7px;
+}
+#view-lesson .pkt--write rect {
+  fill: #5d5466;
+  stroke: var(--dot-edge);
+}
+#view-lesson .pkt--kill circle {
+  fill: #fde3df;
+  stroke: #c0392b;
+  stroke-width: 2.1px;
+}
+#view-lesson .pkt--mine.pkt--back circle {
+  fill: #9fd28f;
+}
+#view-lesson .pkt--msg rect {
+  fill: #efb041;
+  stroke: var(--dot-edge);
+  stroke-width: 1.5px;
+}
+#view-lesson .pkt--poison rect {
+  fill: #e5534b;
+  stroke: #5e1b16;
+  stroke-width: 1.6px;
+}
+#view-lesson .pkt--push circle {
+  fill: #9fd28f;
+}
+#view-lesson .pkt--empty circle {
+  fill: #fbf6ef;
+}
+#view-lesson .pkt--empty.pkt--back circle {
+  fill: #d9d0c4;
+}
+#view-lesson .pkt--held circle {
+  animation: 0.8s ease-in-out infinite sd-held;
+}
+@keyframes sd-held {
+  0%,
+  to {
+    stroke-width: 1.5px;
+  }
+  50% {
+    stroke-width: 3.4px;
+  }
+}
+#view-lesson .pkt--req.pkt--back circle,
+#view-lesson .pkt--slow.pkt--back circle {
+  fill: #9fd28f;
+}
+#view-lesson .link-label {
+  pointer-events: none;
+}
+#view-lesson .stage-svg text {
+  white-space: pre;
+  /* Diagram labels are sized in scene units and then scaled up by the camera
+     fit, so they already render larger on screen than their raw value.
+
+     Crucially, the engine measures every text run with a canvas before it
+     draws it — the pill width is `textWidth + 18`, and the note panel width
+     is the widest measured line. If CSS renders the text at a different size
+     than the engine measured it at, the glyphs grow past the box they were
+     given and get clipped.
+
+     So the font size has to stay exactly what the engine wrote; only the
+     weight and family may be restyled. Legibility comes from the camera
+     scale and from the crisper surfaces below, not from bigger glyphs. */
+  font-family: var(--font);
+  letter-spacing: -0.01em;
+}
+/* Small pill captions under a node — "orders", "customers" */
+#view-lesson .stage-svg text[font-size="10.5"] {
+  font-weight: 700;
+}
+/* Two-line node names — "API / Gateway" */
+#view-lesson .stage-svg text[font-size="13"] {
+  font-weight: 800;
+}
+/* Single-line node names — "Orders", "Couriers" */
+#view-lesson .stage-svg text[font-size="13.5"] {
+  font-weight: 800;
+}
+/* In-diagram HUD readouts */
+#view-lesson .stage-svg text[font-size="11.5"] {
+  font-weight: 800;
+}
+/* Label plates get a touch more weight so they hold against the grid */
+#view-lesson .stage-svg .pill {
+  font-weight: 800;
+}
+#view-lesson .pkt--leave {
+  opacity: 0;
+}
+#view-lesson .fx-ring,
+#view-lesson .fx-x,
+#view-lesson .spot {
+  transform-box: fill-box;
+  transform-origin: 50%;
+}
+#view-lesson .fx--fail .fx-ring {
+  fill: var(--c-e5534b);
+  stroke: var(--c-8f2a22);
+  stroke-width: 1.4px;
+  animation: 0.65s ease-out forwards sd-fx-burst;
+}
+#view-lesson .fx--fail .fx-x {
+  fill: none;
+  stroke: var(--c-ffffff);
+  stroke-width: 1.9px;
+  stroke-linecap: round;
+  animation: 0.65s ease-out forwards sd-fx-fade;
+}
+#view-lesson .fx--ok .fx-ring {
+  fill: none;
+  stroke: var(--c-3fa456);
+  stroke-width: 1.6px;
+  animation: 0.45s ease-out forwards sd-fx-pop;
+}
+@keyframes sd-fx-burst {
+  0% {
+    opacity: 1;
+    transform: scale(0.7);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes sd-fx-fade {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sd-fx-pop {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+#view-lesson .spot {
+  fill: var(--a-18);
+  stroke: var(--c-5fae57);
+  stroke-width: 2.4px;
+  animation: 1.5s ease-out forwards sd-spot;
+}
+@keyframes sd-spot {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+#view-lesson .pulse {
+  animation: 1.3s ease-in-out infinite sd-pulse;
+}
+#view-lesson .moved {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  animation: 1.4s ease-out infinite sd-moved;
+}
+@keyframes sd-moved {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes sd-pulse {
+  0%,
+  to {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+#view-lesson .timeline {
+  margin-top: 12px;
+  padding: 10px 14px;
+}
+#view-lesson .timeline__head {
+  justify-content: space-between;
+  align-items: baseline;
+  display: flex;
+}
+#view-lesson .timeline__head .eyebrow {
+  font-size: var(--fs-label);
+}
+#view-lesson .timeline__count {
+  color: var(--muted-contrast);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+#view-lesson .timeline__track {
+  margin-top: 6px;
+  position: relative;
+}
+#view-lesson .timeline__rail {
+  top: 13px;
+  background: var(--c-b9b0a3);
+  height: 1.3px;
+  position: absolute;
+  inset-inline-start: calc(100% / var(--n) / 2);
+  inset-inline-end: calc(100% / var(--n) / 2);
+}
+#view-lesson .timeline__rail span {
+  background: var(--ink);
+  transition: width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  position: absolute;
+  inset-block: -1px;
+  inset-inline: 0 auto;
+}
+#view-lesson .timeline__steps {
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  display: grid;
+  position: relative;
+}
+#view-lesson .timeline__steps button {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0 2px;
+  display: flex;
+}
+#view-lesson .timeline__dot {
+  border: 1.3px solid var(--c-5f584f);
+  background: var(--card);
+  border-radius: 50%;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  font-size: 12.4px;
+  font-weight: 700;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+  display: grid;
+}
+#view-lesson .timeline__steps button:hover .timeline__dot {
+  background: var(--c-ffffff);
+  transform: translateY(-1px);
+}
+#view-lesson .timeline__steps li.is-done .timeline__dot {
+  background: var(--c-e7efd9);
+  border-color: var(--stroke-2);
+}
+#view-lesson .timeline__steps li.is-current .timeline__dot {
+  background: var(--green);
+  border: 1.5px solid var(--stroke-on);
+  box-shadow: 1px 1.5px 0 var(--drop);
+  transform: scale(1.08);
+}
+#view-lesson .timeline__label {
+  min-height: 2.6em;
+  color: var(--muted-contrast);
+  text-align: center;
+  margin-top: 6px;
+  font-size: var(--fs-micro);
+  line-height: 1.35;
+}
+#view-lesson .timeline__steps li.is-done .timeline__label {
+  color: var(--ink-2);
+}
+#view-lesson .timeline__steps li.is-current .timeline__label {
+  color: var(--ink-contrast);
+  font-weight: 700;
+}
+#view-lesson .rail {
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 12px 14px 14px;
+  display: flex;
+}
+#view-lesson .rail .card {
+  background: var(--card);
+  border-color: var(--line-strong);
+  box-shadow:
+    inset 0 1px 0 var(--a-27),
+    0 1px 0 var(--a-28),
+    0 14px 28px -24px var(--a-6);
+}
+#view-lesson .guide {
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 15px 16px 12px;
+  display: flex;
+  position: relative;
+}
+#view-lesson .guide__meta {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  display: flex;
+}
+#view-lesson .guide__meta .eyebrow {
+  font-size: var(--fs-label);
+}
+#view-lesson .guide__meta-end {
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  display: flex;
+}
+#view-lesson .chapter {
+  border: 1.3px solid var(--stroke-2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  height: 24px;
+  box-shadow: 0 1.5px 0 var(--drop-2);
+  border-radius: 12px;
+  align-items: center;
+  padding: 0 11px;
+  font-size: 11.2px;
+  font-weight: 800;
+  display: inline-flex;
+}
+#view-lesson .chapter.is-in {
+  animation: 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both sd-chip-in;
+}
+@keyframes sd-chip-in {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--slide, 0));
+  }
+}
+#view-lesson .chapter--sand {
+  background: var(--c-f6e6c9);
+}
+#view-lesson .chapter--red {
+  background: var(--c-f8d5cf);
+  color: var(--c-7d241d);
+}
+#view-lesson .chapter--green {
+  background: var(--green);
+}
+#view-lesson .chapter--blue {
+  background: var(--c-d6e5f6);
+}
+#view-lesson .chapter--amber {
+  background: var(--c-fbe5bd);
+}
+#view-lesson .chapter--violet {
+  background: var(--violet);
+}
+#view-lesson .chapter--ink {
+  background: var(--ink);
+  color: var(--c-fbf6ef);
+}
+#view-lesson .guide__content {
+  scrollbar-width: thin;
+  flex: 1;
+  min-height: 0;
+  margin-block: 0;
+  margin-inline: -8px;
+  padding-inline: 8px;
+  position: relative;
+  overflow: hidden auto;
+}
+#view-lesson .guide__content.is-in > * {
+  animation: 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) 0.13s both sd-guide-in;
+}
+#view-lesson .guide__content.is-in > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+#view-lesson .guide__content.is-in > :nth-child(3) {
+  animation-delay: 0.19s;
+}
+#view-lesson .guide__content.is-in > :nth-child(4) {
+  animation-delay: 0.22s;
+}
+@keyframes sd-guide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--slide, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#view-lesson .guide__ghost {
+  z-index: 1;
+  pointer-events: none;
+  margin: 0;
+  animation: 0.15s ease-in both sd-guide-out;
+  position: absolute;
+  overflow: hidden;
+}
+@keyframes sd-guide-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--slide, 0));
+  }
+}
+#view-lesson .guide__title {
+  letter-spacing: -0.015em;
+  margin: 16px 0 12px;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: var(--lh-h2);
+  color: var(--ink-contrast);
+}
+#view-lesson .guide__body p {
+  color: var(--ink-2);
+  margin-bottom: 12px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+#view-lesson .guide__body b {
+  color: var(--ink-contrast);
+}
+#view-lesson .guide__body small {
+  color: var(--muted-contrast);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  display: block;
+}
+#view-lesson .term {
+  color: var(--ink);
+  background: linear-gradient(transparent 58%, var(--a-19) 58%);
+  font-weight: 700;
+}
+#view-lesson code {
+  border: 1px solid var(--line);
+  background: var(--c-f1e8db);
+  font-family: var(--font);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+#view-lesson .callout {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  gap: 11px;
+  margin-top: 4px;
+  padding: 11px 12px 12px;
+  display: flex;
+}
+#view-lesson .callout__icon {
+  border: 1.3px solid var(--stroke-2);
+  background: var(--c-fbf7f1);
+  border-radius: 8px;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  display: grid;
+}
+#view-lesson .callout__title {
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-contrast);
+  margin-bottom: 4px;
+  font-size: 11.2px;
+  font-weight: 800;
+}
+#view-lesson .callout p {
+  color: var(--ink-2);
+  font-size: 13.6px;
+  line-height: 1.6;
+}
+#view-lesson .callout--warn {
+  background: var(--c-fbebe7);
+  border-color: var(--c-ebbcb3);
+}
+#view-lesson .callout--warn .callout__icon {
+  background: var(--c-f6cfc7);
+  color: var(--c-8f2a22);
+}
+#view-lesson .callout--tip {
+  background: var(--green-tile);
+  border-color: var(--green-tile-line);
+}
+#view-lesson .callout--tip .callout__icon {
+  background: var(--green);
+}
+#view-lesson .callout--insight {
+  background: var(--violet-tile);
+  border-color: var(--violet-tile-line);
+}
+#view-lesson .callout--insight .callout__icon {
+  background: var(--violet);
+}
+#view-lesson .callout--next {
+  background: var(--c-fbf7f1);
+}
+#view-lesson .changes {
+  margin-top: 14px;
+}
+#view-lesson .changes .eyebrow {
+  color: var(--muted-contrast);
+  font-size: var(--fs-label);
+}
+#view-lesson .changes ul {
+  margin-top: 8px;
+}
+#view-lesson .chg {
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 13.4px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  display: flex;
+}
+#view-lesson .chg b {
+  border-radius: 4px;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-grid;
+  transform: translateY(2px);
+}
+#view-lesson .chg--add b {
+  background: var(--c-dcefd2);
+  color: var(--c-24521c);
+}
+#view-lesson .chg--del b {
+  background: var(--c-f8d5cf);
+  color: var(--c-8f2a22);
+}
+#view-lesson .chg--mod b {
+  background: var(--c-fbe5bd);
+  color: var(--c-6d4a0c);
+}
+#view-lesson .guide__nav {
+  gap: 10px;
+  margin-top: 14px;
+  display: flex;
+}
+#view-lesson .btn-ghost {
+  border: 1.3px solid var(--stroke-2);
+  background: var(--c-fbf7f1);
+  height: 42px;
+  box-shadow: 0 1.5px 0 var(--drop-2);
+  border-radius: 9px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  font-size: var(--fs-btn);
+  font-weight: 600;
+  display: inline-flex;
+}
+#view-lesson .btn-ghost:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#view-lesson .btn-next {
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 42px;
+  padding-block: 0;
+  padding-inline: 17px 15px;
+  font-size: var(--fs-btn);
+  display: inline-flex;
+}
+#view-lesson .btn-next__label {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-align: start;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  min-width: 0;
+  line-height: 1.15;
+  display: -webkit-box;
+  overflow: hidden;
+}
+#view-lesson .btn-next svg {
+  flex: none;
+}
+#view-lesson .btn-next.is-long {
+  letter-spacing: -0.2px;
+  font-size: 12px;
+}
+#view-lesson .btn-pop:active,
+#view-lesson .btn-ghost:not(:disabled):active {
+  box-shadow: none;
+  transform: translate(1px, 1.5px);
+}
+#view-lesson .guide__hint {
+  color: var(--muted-2-contrast);
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: var(--fs-micro);
+  display: flex;
+}
+#view-lesson .guide__hint kbd {
+  border: 1px solid var(--line-strong);
+  background: var(--c-fbf7f1);
+  font-family: var(--font);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+#view-lesson .goals {
+  padding: 15px 16px 14px;
+}
+#view-lesson .goals .eyebrow {
+  font-size: var(--fs-label);
+}
+#view-lesson .goals ul {
+  margin-top: 10px;
+}
+#view-lesson .goals li {
+  color: var(--muted-contrast);
+  align-items: flex-start;
+  gap: 0;
+  padding: 5px 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+  transition: color 0.3s;
+  display: flex;
+}
+#view-lesson .goals li .check {
+  margin-top: 2px;
+  margin-inline-end: 11px;
+}
+#view-lesson .goals li.is-hit {
+  color: var(--ink-contrast);
+}
+#view-lesson .toast.is-on {
+  opacity: 1;
+  transform: translate(-50%);
+}
+#view-lesson .lang__item.is-on {
+  border-color: var(--stroke-on);
+  background: var(--c-eef3e2);
+  box-shadow: 1.5px 2px 0 var(--drop);
+}
+#view-lesson .lang__item.is-on .lang__tile {
+  border-color: var(--stroke-on);
+  background: var(--green);
+  color: var(--ink);
+}
+#view-lesson .guide__card {
+  display: none;
+}
+html #view-lesson.cards-inline .guide__card {
+  margin: 2px 0 14px;
+  display: block;
+}
+#view-lesson .guide__card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+html:not([data-layout="desktop"]) #view-lesson .topbar {
+  padding: 0 12px;
+}
+html:not([data-layout="desktop"]) #view-lesson .topbar > .nav {
+  display: none;
+}
+html:not([data-layout="desktop"]) #view-lesson .menu-btn {
+  border: 1.3px solid var(--c-b6ac9f);
+  background: var(--a-9);
+  width: 36px;
+  height: 36px;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: 9px;
+  flex: none;
+  place-items: center;
+  margin-inline-end: 12px;
+  display: grid;
+}
+html:not([data-layout="desktop"]) #view-lesson .search {
+  width: 260px;
+}
+html:not([data-layout="desktop"]) #view-lesson .sidebar {
+  top: 0;
+  bottom: 0;
+  z-index: 45;
+  width: min(330px, 88vw);
+  padding-block: 14px calc(12px + env(safe-area-inset-bottom));
+  border-inline-end: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 60px -18px var(--a-6);
+  visibility: hidden;
+  padding-inline: 18px 12px;
+  transition:
+    transform 0.34s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s linear 0.34s;
+  position: fixed;
+  inset-inline-start: 0;
+  transform: translate(-105%);
+}
+html #view-lesson.is-drawer .sidebar {
+  visibility: visible;
+  transition: transform 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: none;
+}
+html:not([data-layout="desktop"]) #view-lesson .drawer-backdrop {
+  z-index: 44;
+  background: var(--a-20);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  display: block;
+  position: fixed;
+  inset: 0;
+}
+html #view-lesson.is-drawer .drawer-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+html:not([data-layout="desktop"]) #view-lesson .drawer-nav {
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-block: 0 14px;
+  margin-inline: -6px 0;
+  padding-bottom: 14px;
+  display: grid;
+}
+html:not([data-layout="desktop"]) #view-lesson .drawer-close {
+  border: 1.3px solid var(--line-strong);
+  width: 30px;
+  height: 30px;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: 8px;
+  flex: none;
+  place-items: center;
+  margin-inline-start: 10px;
+  display: grid;
+}
+html:not([data-layout="desktop"]) #view-lesson .course {
+  margin-top: 10px;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__hud {
+  top: 10px;
+  pointer-events: auto;
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+  gap: 6px;
+  inset-inline: 10px;
+  overflow-x: auto;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__hud::-webkit-scrollbar {
+  display: none;
+}
+html:not([data-layout="desktop"]) #view-lesson .chip {
+  flex: none;
+  min-width: 0;
+  padding-block: 5px 6px;
+  padding-inline: 11px 10px;
+}
+html:not([data-layout="desktop"]) #view-lesson .chip__label {
+  font-size: 8.5px;
+}
+html:not([data-layout="desktop"]) #view-lesson .chip__value {
+  font-size: 13.5px;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__tools {
+  top: auto;
+  inset-inline-end: 8px;
+  gap: 6px;
+  bottom: 8px;
+}
+html:not([data-layout="desktop"]) #view-lesson .tool {
+  height: 30px;
+  padding: 0 8px;
+}
+html:not([data-layout="desktop"]) #view-lesson .tool span {
+  display: none;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__legend {
+  inset-inline: 10px 124px;
+  white-space: nowrap;
+  scrollbar-width: none;
+  gap: 12px;
+  font-size: 10.5px;
+  bottom: 14px;
+  overflow-x: auto;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__legend::-webkit-scrollbar {
+  display: none;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__canvas.is-zoomed ~ .stage__legend {
+  inset-inline-end: 162px;
+}
+html:not([data-layout="desktop"]) #view-lesson .stage__canvas {
+  inset: 56px 8px 44px;
+}
+html:not([data-layout="desktop"]) #view-lesson .sx {
+  position: fixed;
+}
+html:not([data-layout="desktop"]) #view-lesson .sx__dialog {
+  width: min(740px, 100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  top: 10px;
+}
+html:not([data-layout="desktop"]) #view-lesson .toast {
+  max-width: calc(100vw - 24px);
+  position: fixed;
+  top: 64px;
+}
+html[data-layout="tablet"] #view-lesson .window {
+  height: 100dvh;
+}
+html[data-layout="tablet"] #view-lesson .body {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+html[data-layout="tablet"] #view-lesson .sheet {
+  margin-inline-start: 12px;
+}
+html[data-layout="stack"] #view-lesson body {
+  overflow: auto;
+}
+html[data-layout="stack"] #view-lesson {
+  scrollbar-gutter: stable;
+}
+html #view-lesson.is-drawer[data-layout="stack"] body,
+html.has-full body {
+  overflow: hidden;
+}
+html[data-layout="stack"] #view-lesson .window {
+  width: auto;
+  height: auto;
+  min-height: 100dvh;
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  display: block;
+  overflow: visible;
+}
+html[data-layout="stack"] #view-lesson .topbar {
+  background: var(--paper);
+  height: 54px;
+  position: sticky;
+  top: 0;
+}
+html[data-layout="stack"] #view-lesson .body {
+  display: block;
+}
+html[data-layout="stack"] #view-lesson .sheet {
+  margin: 10px 10px 0;
+  padding: 0 10px 10px;
+}
+html[data-layout="stack"] #view-lesson .lesson-head {
+  padding: 14px 4px 0;
+}
+html[data-layout="stack"] #view-lesson .lesson-head__row {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+}
+html[data-layout="stack"] #view-lesson .title {
+  white-space: normal;
+  font-size: clamp(25px, 7.2vw, 34px);
+}
+html[data-layout="stack"] #view-lesson .tags {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html[data-layout="stack"] #view-lesson .subtitle {
+  white-space: normal;
+}
+html[data-layout="stack"] #view-lesson .stage {
+  flex: none;
+  height: clamp(300px, min(76vw, 68dvh), 580px);
+}
+html[data-layout="stack"] #view-lesson .tool--expand {
+  display: inline-flex;
+}
+#view-lesson .stage.is-full {
+  z-index: 50;
+  border-radius: 0;
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  height: auto !important;
+}
+#view-lesson .stage__step,
+#view-lesson .stage__turn {
+  display: none;
+}
+#view-lesson .stage.is-full .stage__step {
+  inset-inline: 0;
+  z-index: 3;
+  padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+  padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+  border-top: 1px solid var(--line-strong);
+  background: var(--paper);
+  align-items: center;
+  gap: 8px;
+  display: flex;
+  position: absolute;
+  bottom: 0;
+}
+#view-lesson .stage__step .btn-ghost,
+#view-lesson .stage__step .btn-next {
+  flex: none;
+  height: 38px;
+}
+#view-lesson .stage__step .btn-ghost {
+  justify-content: center;
+  width: 42px;
+  padding: 0;
+}
+#view-lesson .stage__step .btn-next {
+  width: 112px;
+}
+#view-lesson .stage__step-text {
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  display: flex;
+}
+#view-lesson .stage__step-text small {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+#view-lesson .stage__step-text b {
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  display: -webkit-box;
+}
+#view-lesson .stage.is-full .stage__tools {
+  top: calc(10px + env(safe-area-inset-top));
+  inset-inline-end: max(10px, env(safe-area-inset-right));
+  bottom: auto;
+}
+#view-lesson .stage.is-full .stage__hud {
+  top: calc(10px + env(safe-area-inset-top));
+  inset-inline-start: max(10px, env(safe-area-inset-left));
+  inset-inline-end: 136px;
+}
+#view-lesson .stage.is-full .stage__legend {
+  inset-inline-start: max(12px, env(safe-area-inset-left));
+  inset-inline-end: 12px;
+  bottom: calc(64px + env(safe-area-inset-bottom));
+}
+#view-lesson .stage.is-full .stage__canvas {
+  inset: calc(58px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+html[data-layout="stack"] #view-lesson .stage.is-full .stage__turn {
+  z-index: 4;
+  border: 1.3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 10px 30px -14px var(--a-6);
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 999px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  animation: sd-turn-hint 3.6s both;
+  display: flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+@keyframes sd-turn-hint {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+html[data-layout="stack"] #view-lesson .timeline {
+  padding: 10px;
+}
+html[data-layout="stack"] #view-lesson .rail {
+  gap: 10px;
+  padding: 10px 10px 0;
+}
+html[data-layout="stack"] #view-lesson .guide {
+  flex: none;
+  overflow-x: clip;
+}
+html[data-layout="stack"] #view-lesson .guide__content {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+html[data-layout="stack"] #view-lesson .guide__nav {
+  inset-inline: 0;
+  z-index: 15;
+  padding: 10px max(12px, calc((100vw - 640px) / 2))
+    calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-strong);
+  background: var(--paper);
+  box-shadow: 0 -10px 24px -18px var(--a-6);
+  margin: 0;
+  position: fixed;
+  bottom: 0;
+}
+html[data-layout="stack"] #view-lesson .guide__hint {
+  display: none;
+}
+@media (width<=639px) {
+  html:not([data-layout="desktop"]) #view-lesson .drawer-foot {
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-block: 12px 0;
+    margin-inline: -6px 0;
+    padding-top: 12px;
+    display: flex;
+  }
+  html:not([data-layout="desktop"]) #view-lesson .topbar .search {
+    flex: none;
+    justify-content: center;
+    width: 36px;
+    margin-inline-start: auto;
+    padding: 0;
+  }
+  html[data-layout="stack"] #view-lesson .timeline__dot {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+  html[data-layout="stack"] #view-lesson .timeline__rail {
+    top: 11px;
+  }
+}
+#view-lesson .timeline.is-tight .timeline__label {
+  visibility: hidden;
+  white-space: nowrap;
+}
+#view-lesson .timeline.is-tight li.is-current .timeline__label {
+  visibility: visible;
+}
+html:not([data-layout="desktop"]) #view-lesson .search {
+  flex: 0 260px;
+  min-width: 36px;
+}
+html:not([data-layout="desktop"]) #view-lesson .brand {
+  margin-inline-end: 16px;
+}
+@media (width<=380px) {
+  html:not([data-layout="desktop"]) #view-lesson .menu-btn {
+    margin-inline-end: 8px;
+  }
+}
+@media (hover: none) {
+  #view-lesson .guide__hint {
+    display: none;
+  }
+}
+#view-lesson .stage-svg {
+  direction: ltr;
+}
+html[dir="rtl"] #view-lesson .nav {
+  transform: translate(20px);
+}
+html[dir="rtl"]:not([data-layout="desktop"]) #view-lesson .sidebar {
+  transform: translate(105%);
+}
+html[dir="rtl"] #view-lesson.is-drawer .sidebar {
+  transform: none;
+}
+html[dir="rtl"] #view-lesson .lang__menu {
+  transform-origin: 0 0;
+}
+html[dir="rtl"] #view-lesson #back .i,
+html[dir="rtl"] #view-lesson #next .i,
+html[dir="rtl"] #view-lesson .callout--next .i,
+html[dir="rtl"] #view-lesson .mod:not(.is-open) .mod__chev,
+html[dir="rtl"] #view-lesson .progress:not(.is-open) .progress__chev {
+  transform: scaleX(-1);
+}
+html[dir="rtl"] #view-lesson code,
+html[dir="rtl"] #view-lesson kbd,
+html[dir="rtl"] #view-lesson .credit b,
+html[dir="rtl"] #view-lesson .lang__code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[data-theme="dark"] #view-lesson {
+  --tone-red: #ef6a61;
+  --tone-red-ink: #ffb1aa;
+  --tone-green: #62d26f;
+  --tone-green-ink: #b6edba;
+  --tone-amber: #e3ae3c;
+  --tone-amber-ink: #f6d58f;
+  --tone-violet: #9d88e2;
+  --tone-violet-ink: #d5caff;
+  --tone-blue: #5b9fe0;
+  --tone-blue-ink: #b7d7f8;
+  --tone-orange: #e8834d;
+  --tone-orange-ink: #ffc8a4;
+}
+html[data-theme="dark"] #view-lesson .brand__name span,
+html[data-theme="dark"] #view-lesson .credit__text b span {
+  color: var(--green-3);
+  background: linear-gradient(transparent 90%, var(--a-8) 90%);
+}
+html[data-theme="dark"] #view-lesson .credit:hover .credit__text b span {
+  background: linear-gradient(transparent 90%, var(--green-3) 90%);
+}
+html[data-theme="dark"] #view-lesson .credit__x {
+  border-color: var(--stroke);
+  background: var(--c-fbf7f1);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-theme="dark"] #view-lesson .nav__item.is-active,
+html[data-theme="dark"] #view-lesson .theme-btn {
+  color: var(--green-3);
+}
+html[data-theme="dark"] #view-lesson .nav__item.is-active,
+html[data-theme="dark"] #view-lesson .lesson.is-current > a {
+  border-color: var(--stroke-on);
+}
+html[data-theme="dark"] #view-lesson .theme-btn {
+  border-color: var(--green-3);
+  background: var(--green);
+}
+html[data-theme="dark"] #view-lesson .tag,
+html[data-theme="dark"] #view-lesson .chapter {
+  box-shadow: none;
+}
+html[data-theme="dark"] #view-lesson .tag--sand,
+html[data-theme="dark"] #view-lesson .chapter--sand,
+html[data-theme="dark"] #view-lesson .chapter--amber {
+  border-color: var(--tone-amber);
+  color: var(--tone-amber-ink);
+}
+html[data-theme="dark"] #view-lesson .tag--mint,
+html[data-theme="dark"] #view-lesson .chapter--green {
+  border-color: var(--tone-green);
+  color: var(--tone-green-ink);
+}
+html[data-theme="dark"] #view-lesson .tag--violet,
+html[data-theme="dark"] #view-lesson .chapter--violet {
+  border-color: var(--tone-violet);
+  color: var(--tone-violet-ink);
+}
+html[data-theme="dark"] #view-lesson .chapter--red {
+  border-color: var(--tone-red);
+  color: var(--tone-red-ink);
+}
+html[data-theme="dark"] #view-lesson .chapter--blue {
+  border-color: var(--tone-blue);
+  color: var(--tone-blue-ink);
+}
+html[data-theme="dark"] #view-lesson .callout--warn {
+  border-color: color-mix(in srgb, var(--tone-red) 62%, transparent);
+}
+html[data-theme="dark"] #view-lesson .callout--warn .callout__icon {
+  border-color: var(--tone-red);
+  color: var(--tone-red-ink);
+  background: 0 0;
+}
+html[data-theme="dark"] #view-lesson .callout--tip {
+  border-color: color-mix(in srgb, var(--tone-green) 48%, transparent);
+}
+html[data-theme="dark"] #view-lesson .callout--tip .callout__icon {
+  border-color: var(--tone-green);
+  color: var(--tone-green-ink);
+  background: 0 0;
+}
+html[data-theme="dark"] #view-lesson .callout--insight {
+  border-color: color-mix(in srgb, var(--tone-violet) 55%, transparent);
+}
+html[data-theme="dark"] #view-lesson .callout--insight .callout__icon {
+  border-color: var(--tone-violet);
+  color: var(--tone-violet-ink);
+  background: 0 0;
+}
+html[data-theme="dark"] #view-lesson .timeline__rail span {
+  background: var(--green-3);
+}
+html[data-theme="dark"] #view-lesson .timeline__steps li.is-done .timeline__dot {
+  border-color: color-mix(in srgb, var(--green-3) 60%, transparent);
+  color: var(--tone-green-ink);
+}
+html[data-theme="dark"] #view-lesson .pkt--write rect {
+  fill: #b8b0cc;
+}
+html[data-theme="dark"] #view-lesson .lg--write {
+  background: #b8b0cc;
+}
+html[data-theme="dark"] #view-lesson .fx--fail .fx-x {
+  stroke: #fff;
+}
+
+/* ==========================================================================
+   Local adaptations
+   --------------------------------------------------------------------------
+   The reference app renders a fixed 1672x920 frame and scales the whole
+   window with `zoom`. This site is fluid, so the lesson sheet is a little
+   narrower at the same viewport size. These few overrides keep the HUD on a
+   single row and the timeline labels from folding, without changing any of
+   the reference colours, type or spacing at full width.
+   ========================================================================== */
+
+#view-lesson .stage__hud {
+  padding: 0;
+}
+
+#view-lesson .stage__canvas {
+  margin: 0;
+}
+
+#view-lesson .chip {
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   Readability and polish
+   --------------------------------------------------------------------------
+   Slightly larger type and softer, more deliberate surfaces than the source
+   course, while keeping the same layout, stage and motion.
+   ========================================================================== */
+
+/* Deeper ink for body copy inside the lesson. The reference is a touch
+   lighter than this; the extra step keeps long Bangla passages legible. */
+html[data-theme="light"] #view-lesson {
+  --ink-2: #2e2a25;
+  --muted: #625d55;
+  --muted-2: #7a746c;
+}
+
+/* Match the reference proportions: the wider the viewport, the more the
+   right-hand guide gets, so prose and Bangla compound glyphs never squeeze. */
+html[data-layout="desktop"] #view-lesson .lesson-shell {
+  grid-template-columns: minmax(0, 1fr) clamp(316px, 24.8vw, 368px);
+}
+
+html[data-layout="desktop"] #view-lesson .sheet {
+  height: calc(100% - 26px);
+}
+
+#view-lesson .sheet {
+  border-radius: 18px;
+  border-color: var(--line-strong);
+  /* A softer, shorter wash than before — the sheet reads as paper, not
+     as a panel with a light shining on it. */
+  background:
+    linear-gradient(var(--a-2), var(--a-4) 200px),
+    var(--sheet);
+  box-shadow:
+    inset 0 1px 0 var(--a-13),
+    0 1px 0 var(--a-14),
+    0 30px 60px -44px var(--a-6);
+}
+
+#view-lesson .lesson-head {
+  padding-block: 20px 0;
+  padding-inline: 20px 2px;
+}
+
+#view-lesson .crumb {
+  font-size: 13.6px;
+  letter-spacing: 0.002em;
+}
+
+#view-lesson .title {
+  font-size: var(--fs-display);
+  letter-spacing: -0.024em;
+}
+
+#view-lesson .subtitle {
+  margin-top: 7px;
+  color: var(--muted-contrast);
+  font-size: var(--fs-sub);
+  line-height: 1.55;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+#view-lesson .tags {
+  gap: 8px;
+}
+
+#view-lesson .tag {
+  height: 28px;
+  border-radius: 14px;
+  padding-inline: 11px 12px;
+  font-size: var(--fs-tag);
+}
+
+#view-lesson .stage {
+  margin-top: 13px;
+  border-radius: 14px;
+  background: var(--c-faf3e9);
+  border-color: var(--line-strong);
+  box-shadow:
+    inset 0 1px 0 var(--a-5),
+    inset 0 -30px 50px -46px var(--a-6);
+}
+
+#view-lesson .stage__hud {
+  top: 13px;
+  gap: 8px;
+  inset-inline: 13px 196px;
+}
+
+#view-lesson .chip {
+  min-width: 0;
+  border-radius: 12px;
+  padding-block: 6px 7px;
+  padding-inline: 12px 11px;
+  background: var(--sheet);
+  background-image: linear-gradient(180deg, var(--a-5), transparent 70%);
+  box-shadow:
+    inset 0 1px 0 var(--a-5),
+    0 1px 0 var(--a-11),
+    0 10px 22px -20px var(--a-6);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+
+#view-lesson .chip:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 var(--a-5),
+    0 1px 0 var(--a-11),
+    0 14px 26px -20px var(--a-6);
+}
+
+#view-lesson .chip__label {
+  gap: 6px;
+  font-size: var(--fs-chip-label);
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+#view-lesson .chip__value {
+  color: var(--ink-contrast);
+  font-size: var(--fs-chip-value);
+  letter-spacing: -0.01em;
+}
+
+#view-lesson .stage__tools {
+  gap: 7px;
+}
+
+#view-lesson .stage__tools .tool {
+  font-size: 12.8px;
+}
+
+#view-lesson .stage__legend {
+  font-size: 12.2px;
+  gap: 18px;
+}
+
+#view-lesson .timeline {
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+
+#view-lesson .timeline__head .eyebrow {
+  font-size: var(--fs-label);
+}
+
+#view-lesson .timeline__count {
+  font-size: var(--fs-micro);
+}
+
+#view-lesson .timeline__rail {
+  top: 14px;
+}
+
+#view-lesson .timeline__dot {
+  width: 29px;
+  height: 29px;
+  font-size: 12.4px;
+}
+
+#view-lesson .timeline__label {
+  margin-top: 6px;
+  font-size: var(--fs-micro);
+  line-height: 1.35;
+}
+
+#view-lesson .timeline__steps li.is-current .timeline__label {
+  color: var(--ink-contrast);
+}
+
+#view-lesson .guide {
+  padding: 16px 18px 13px;
+  border-radius: 14px;
+}
+
+#view-lesson .guide__meta .eyebrow {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+}
+
+#view-lesson .chapter {
+  height: 24px;
+  font-size: 11.2px;
+  letter-spacing: 0.06em;
+}
+
+#view-lesson .guide__title {
+  margin: 14px 0 10px;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.015em;
+}
+
+#view-lesson .guide__body p {
+  margin-bottom: 12px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+#view-lesson .guide__body small {
+  font-size: var(--fs-small);
+}
+
+#view-lesson .callout {
+  gap: 11px;
+  border-radius: 12px;
+  padding: 11px 12px 12px;
+}
+
+#view-lesson .callout__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+#view-lesson .callout__title {
+  font-size: 11.2px;
+  letter-spacing: 0.07em;
+}
+
+#view-lesson .callout p {
+  font-size: 13.6px;
+  line-height: 1.62;
+}
+
+#view-lesson .changes {
+  margin-top: 14px;
+}
+
+#view-lesson .changes .eyebrow {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+}
+
+#view-lesson .chg {
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 13.4px;
+  line-height: 1.5;
+}
+
+#view-lesson .chg b {
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+}
+
+#view-lesson .goals {
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+}
+
+#view-lesson .goals .eyebrow {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+}
+
+#view-lesson .goals li {
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+#view-lesson .goals li + li {
+  margin-top: 6px;
+}
+
+#view-lesson .guide__nav {
+  margin-top: 12px;
+}
+
+#view-lesson .guide__hint {
+  margin-top: 10px;
+  font-size: var(--fs-micro);
+}
+
+#view-lesson .guide__nav .btn-ghost,
+#view-lesson .guide__nav .btn-pop {
+  min-height: 40px;
+  padding-inline: 13px;
+  font-size: var(--fs-btn);
+  border-radius: 11px;
+}
+
+/* Bangla needs a little more air and its own glyphs. Latin words stay in
+   the mono face; Bengali codepoints fall through to Noto Sans Bengali. */
+html[lang="bn"] #view-lesson {
+  --font: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, monospace;
+}
+
+html[lang="bn"] #view-lesson .stage-svg {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[lang="bn"] #view-lesson .title,
+html[lang="bn"] #view-lesson .guide__title {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+html[lang="bn"] #view-lesson .subtitle {
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+html[lang="bn"] #view-lesson .guide__body p {
+  font-size: 14.8px;
+  line-height: 1.82;
+}
+
+html[lang="bn"] #view-lesson .callout p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+html[lang="bn"] #view-lesson .goals li,
+html[lang="bn"] #view-lesson .chg {
+  font-size: 13.6px;
+  line-height: 1.6;
+}
+
+html[lang="bn"] #view-lesson .timeline__label {
+  font-size: 12.2px;
+  line-height: 1.45;
+}
+
+html[lang="bn"] #view-lesson .chip__label {
+  letter-spacing: 0.02em;
+}
+
+/* Bengali has more visual density than Latin at the same nominal size. */
+html[lang="bn"] #view-lesson {
+  --fs-sub: 17px;
+  --fs-h2: 24px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 12.5px;
+  --fs-label: 13.5px;
+  --fs-chip-label: 11.2px;
+  --fs-chip-value: 18px;
+  --fs-btn: 15px;
+  --fs-tag: 13.5px;
+}
+
+html[lang="bn"] #view-lesson .subtitle { font-size: 17px; }
+html[lang="bn"] #view-lesson .guide__body p { font-size: 16px; }
+html[lang="bn"] #view-lesson .callout p { font-size: 15px; }
+html[lang="bn"] #view-lesson .goals li,
+html[lang="bn"] #view-lesson .chg { font-size: 14.5px; }
+html[lang="bn"] #view-lesson .timeline__label { font-size: 13.5px; }
+html[lang="bn"] #view-lesson .chip__label { font-size: 11.2px; }
+
+/* Keep the tablet HUD from shrinking the type too far. */
+html:not([data-layout="desktop"]) #view-lesson .chip__label {
+  font-size: 10px;
+}
+
+html:not([data-layout="desktop"]) #view-lesson .chip__value {
+  font-size: 15.5px;
+}
+
+/* ==========================================================================
+   Polish — the last pass over the lesson sheet
+   --------------------------------------------------------------------------
+   Small, targeted upgrades to the finished layout: crisper focus rings,
+   a little more life on hover, and a few depth cues that make the panels
+   feel like stacked paper rather than flat rectangles.
+   ========================================================================== */
+
+/* --- Focus: a ring that matches the sheet, not the browser default --- */
+#view-lesson :where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--green-3);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+#view-lesson .timeline__steps button:focus-visible {
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* --- Cards: a hairline top highlight and a settled drop --- */
+#view-lesson .card {
+  position: relative;
+  border-color: var(--line-strong);
+}
+#view-lesson .stage,
+#view-lesson .timeline,
+#view-lesson .guide,
+#view-lesson .goals {
+  box-shadow:
+    inset 0 1px 0 var(--a-27),
+    0 1px 0 var(--a-28),
+    0 16px 32px -28px var(--a-6);
+}
+
+/* --- Lesson head: give the title a touch of presence --- */
+#view-lesson .lesson-head__row {
+  align-items: flex-start;
+}
+#view-lesson .title {
+  text-wrap: balance;
+}
+
+/* --- Tags: soft lift on hover --- */
+#view-lesson .tag {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.2s ease;
+}
+#view-lesson .tag:hover {
+  transform: translateY(-1px);
+}
+
+/* --- HUD chips: the metric tiles carry the numbers, so let them breathe --- */
+#view-lesson .chip {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+#view-lesson .chip:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--line-strong);
+}
+#view-lesson .chip__value {
+  transition:
+    color 0.4s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#view-lesson .chip:hover .chip__value {
+  transform: translateY(-0.5px);
+}
+
+/* --- Timeline: a rail that thickens as you move through it --- */
+#view-lesson .timeline__rail {
+  background: var(--hairline);
+  height: 2px;
+  border-radius: 2px;
+}
+#view-lesson .timeline__rail span {
+  background: var(--green-3);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--a-19);
+}
+#view-lesson .timeline__steps button {
+  border-radius: 10px;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#view-lesson .timeline__steps button:hover {
+  transform: translateY(-2px);
+}
+#view-lesson .timeline__steps button:hover .timeline__dot {
+  box-shadow: 0 2px 0 var(--drop-2);
+}
+#view-lesson .timeline__steps li.is-current .timeline__dot {
+  box-shadow:
+    1px 1.5px 0 var(--drop),
+    0 0 0 4px var(--a-18);
+}
+#view-lesson .timeline__steps li.is-done .timeline__dot {
+  color: var(--muted-contrast);
+}
+
+/* --- Chapter chip: a little more presence --- */
+#view-lesson .chapter {
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.2s ease;
+}
+#view-lesson .guide__meta .chapter:hover {
+  transform: translateY(-1px);
+}
+
+/* --- Callout: lift the icon, tighten the copy --- */
+#view-lesson .callout {
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+  box-shadow: 0 8px 18px -16px var(--a-6);
+}
+#view-lesson .callout:hover {
+  border-color: var(--ink-2);
+}
+#view-lesson .callout__icon {
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#view-lesson .callout:hover .callout__icon {
+  transform: translateY(-1px) rotate(-3deg);
+}
+
+/* --- Inline terms: a clearer highlight --- */
+#view-lesson .term {
+  background: linear-gradient(transparent 55%, var(--a-19) 55%);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* --- Code: readable and clearly code --- */
+#view-lesson code {
+  border-color: var(--line-strong);
+  color: var(--ink-contrast);
+  box-shadow: inset 0 1px 0 var(--a-27);
+}
+
+/* --- Buttons: a real press --- */
+#view-lesson .guide__nav .btn-pop {
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.16s ease,
+    background-color 0.2s ease;
+}
+#view-lesson .guide__nav .btn-pop:hover {
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 0 1px 0 var(--a-1),
+    2.5px 3.5px 0 var(--drop);
+}
+#view-lesson .guide__nav .btn-pop:active {
+  transform: translate(1px, 1.5px);
+  box-shadow: none;
+}
+#view-lesson .guide__nav .btn-ghost {
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+#view-lesson .guide__nav .btn-ghost:not(:disabled):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2.5px 3.5px 0 var(--drop-2);
+  border-color: var(--ink-2);
+}
+#view-lesson .guide__nav .btn-ghost:not(:disabled):active {
+  transform: translate(1px, 1.5px);
+  box-shadow: none;
+}
+
+/* --- Goals: a check that fills with a little energy --- */
+#view-lesson .goals li {
+  transition:
+    color 0.3s,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#view-lesson .goals li.is-hit {
+  transform: translateX(1px);
+}
+#view-lesson .check {
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#view-lesson .goals li.is-hit .check {
+  transform: scale(1.06);
+}
+
+/* --- The Ask bubble in the corner --- */
+#view-lesson .chat-fab {
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.22s ease;
+}
+#view-lesson .chat-fab:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Diagram colour — legibility pass
+   --------------------------------------------------------------------------
+   The engine draws every node face as a `url(#g-{type}-{top|side})`
+   gradient and paints its label pills with a flat fill. The reference
+   stage reads as "coloured" because of three things the default render
+   gets slightly wrong at this size:
+
+     1. the grid behind the nodes is too faint, so boxes float;
+     2. the label pills have no border, so they dissolve into the floor;
+     3. node outlines are thin, so adjacent shapes merge.
+
+   The gradients themselves are left exactly as the engine paints them —
+   re-tinting them was tried and it cost the scene its cohesion.
+   ========================================================================== */
+
+/* --- Node outlines: enough weight to hold shape against the grid --- */
+#view-lesson .stage-svg path[stroke="#211e1b"] {
+  stroke-width: 2;
+}
+
+/* --- The floor grid: a touch more present so nodes have a ground --- */
+#view-lesson .stage-svg .stage-grid {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Diagram clarity — remove the milky wash over the stage
+   --------------------------------------------------------------------------
+   app.css dims the whole stage with `opacity: .55` and then paints a second
+   CSS dot-grid plus a radial vignette on top of it. The engine already draws
+   its own isometric floor grid inside the SVG, so the clone was ending up with
+   two grids and a 45% fade — which read as a washed-out, "jhapsha" diagram.
+
+   The reference course keeps the stage at full opacity with no CSS grid and no
+   vignette; all of the tone comes from the SVG itself. Matching that is what
+   restores the contrast between the pale node fills and the dark outlines.
+   ========================================================================== */
+
+#view-lesson .stage__canvas {
+  opacity: 1;
+  background-color: transparent;
+  background-image: none;
+}
+
+/* The vignette is what softened the edges of every node. Drop it. */
+#view-lesson .stage__canvas::after {
+  display: none;
+}
+
+/* Keep the diagram's own floor grid crisp rather than muddied. */
+#view-lesson .stage-svg .stage-grid {
+  opacity: 1;
+}
+
+
+
+
+
+

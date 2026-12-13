@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>Tareq's CurioLab — four interactive courses, free</title>
+    <meta
+      name="description"
+      content="Learn system design and cryptography with animated step-by-step diagrams. Two complete courses, free, in 24 languages including Bangla."
+    />
+    <meta name="author" content="Md. Tareq Hasan" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4ebe0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c11" media="(prefers-color-scheme: dark)" />
+
+    <link rel="canonical" href="https://designed-to-learn.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tareq's CurioLab — four interactive courses" />
+    <meta
+      property="og:description"
+      content="Animated, step-by-step diagrams that teach system design and cryptography. Free, and in Bangla."
+    />
+    <meta property="og:image" content="https://designed-to-learn.vercel.app/og-image.jpg" />
+    <meta property="og:url" content="https://designed-to-learn.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tareq's CurioLab — four interactive courses" />
+    <meta
+      name="twitter:description"
+      content="Animated, step-by-step diagrams that teach system design and cryptography."
+    />
+    <meta name="twitter:image" content="https://designed-to-learn.vercel.app/og-image.jpg" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Tareq's CurioLab — four interactive courses",
+        "description": "Free interactive courses with animated, step-by-step diagrams covering system design and cryptography.",
+        "inLanguage": ["en", "bn"],
+        "numberOfItems": 4,
+        "itemListElement": [
+          {
+            "@type": "Course",
+            "position": 1,
+            "name": "System Design",
+            "description": "How big systems stay up: load balancing, caching, sharding, consensus and queues.",
+            "provider": { "@type": "Organization", "name": "Tareq's CurioLab" },
+            "educationalLevel": "Beginner to advanced",
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "Course",
+            "position": 2,
+            "name": "Cryptography & Digital Security",
+            "description": "Ciphers, HTTPS, Bitcoin, power grids, AI and quantum computing — and how each one breaks.",
+            "provider": { "@type": "Organization", "name": "Tareq's CurioLab" },
+            "educationalLevel": "Beginner to advanced",
+            "isAccessibleForFree": true
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/app.css" />
+    <link rel="stylesheet" href="/styles/diagram.css" />
+    <link rel="stylesheet" href="/styles/sd.css" />
+    <link rel="stylesheet" href="/styles/sd-hub.css" />
+    <link rel="stylesheet" href="/styles/practice-sd.css" />
+    <link rel="stylesheet" href="/styles/practice.css" />
+    <link rel="stylesheet" href="/styles/blueprints-sd.css" />
+    <link rel="stylesheet" href="/styles/blueprints.css" />
+    <link rel="stylesheet" href="/styles/cheatsheets-sd.css" />
+    <link rel="stylesheet" href="/styles/cheatsheets.css" />
+
+    <!--
+      Apply theme and language before first paint so there is no flash of the
+      wrong theme or direction. Kept inline and dependency-free on purpose.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("dtl:theme");
+          /* Light is the default; the OS preference only applies after the
+             visitor has explicitly used the theme toggle. */
+          if (t !== "light" && t !== "dark") t = "light";
+          document.documentElement.setAttribute("data-theme", t);
+
+          var l = null;
+          try {
+            var p = new URLSearchParams(location.search).get("lang");
+            if (p) l = p.toLowerCase();
+          } catch (e) {}
+          if (!l) {
+            try {
+              l = localStorage.getItem("dtl:lang");
+            } catch (e) {}
+          }
+          if (!l) {
+            var nav = navigator.languages || [navigator.language];
+            for (var i = 0; i < nav.length; i++) {
+              if (nav[i]) {
+                l = nav[i].toLowerCase();
+                break;
+              }
+            }
+          }
+          l = l || "en";
+
+          var rtl = { ar: 1, he: 1, fa: 1 };
+          var base = l.split("-")[0];
+          document.documentElement.setAttribute("dir", rtl[l] || rtl[base] ? "rtl" : "ltr");
+
+          // Layout tier, same breakpoints as the reference app. The scoped
+          // System Design stylesheet keys its desktop/mobile variants off it.
+          document.documentElement.setAttribute(
+            "data-layout",
+            window.innerWidth >= 1200 && window.innerHeight >= 560
+              ? "desktop"
+              : window.innerWidth >= 960 && window.innerHeight >= 600
+                ? "tablet"
+                : "stack",
+          );
+        } catch (e) {
+          /* defaults in the markup stand */
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="window">
+      <!-- ============================ Topbar ============================ -->
+      <header class="topbar">
+        <a class="brand" href="#/" aria-label="Tareq's CurioLab — home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2" />
+            <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2" />
+            <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" />
+            <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" />
+            <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="brand__name"><em class="brand__who">Tareq&rsquo;s</em><span class="brand__lab-name">Curio<span class="brand__lab">Lab</span></span></span>
+        </a>
+
+        <nav class="nav" id="top-nav" aria-label="Sections">
+          <button class="nav__item is-active" type="button" data-nav="learn">Learn</button>
+          <button class="nav__item" type="button" data-nav="practice">Practice</button>
+          <button class="nav__item" type="button" data-nav="blueprints">Blueprints</button>
+          <button class="nav__item" type="button" data-nav="cheatsheets">Cheatsheets</button>
+        </nav>
+
+        <button class="search" id="search-btn" type="button" aria-label="Search lessons and concepts">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.6" />
+            <path d="M10.4 10.4L14 14" stroke-linecap="round" />
+          </svg>
+          <span class="search__hint">Search lessons &amp; concepts…</span>
+          <kbd class="search__kbd">Ctrl K</kbd>
+        </button>
+
+        <div class="menu lang">
+          <button
+            class="menu-btn lang__btn"
+            id="lang-btn"
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="lang-pop"
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.2" />
+              <path d="M1.8 8h12.4M8 1.8c1.8 2 1.8 10.4 0 12.4M8 1.8c-1.8 2-1.8 10.4 0 12.4" />
+            </svg>
+            <span class="lang__code lang-label">EN</span>
+            <svg class="menu-caret lang__chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M2 4l3 3 3-3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="menu-pop lang__menu" id="lang-pop" role="menu" aria-label="Language" hidden></div>
+        </div>
+
+        <button class="menu-btn theme-btn" id="theme-btn" type="button" aria-label="Theme">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.2" />
+            <path d="M8 1v1.6M8 13.4V15M15 8h-1.6M2.6 8H1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1M12.9 12.9l-1.1-1.1M4.2 4.2L3.1 3.1" stroke-linecap="round" />
+          </svg>
+          <span class="theme-label sr-only">Paper</span>
+        </button>
+      </header>
+
+      <!-- ============================ Body ============================ -->
+      <div class="body">
+        <!-- -------------------------- Sidebar -------------------------- -->
+        <aside class="sidebar" id="sidebar" aria-label="Course">
+          <div class="tree-root">
+            <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">
+              <path d="M1.2 3.2A2 2 0 0 1 3.2 1.2h4.1l2 2.2h7.5a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2H3.2a2 2 0 0 1-2-2Z" fill="currentColor" />
+            </svg>
+            <span id="sidebar-title">Course</span>
+            <span class="tree-root__meta" id="sidebar-meta"></span>
+            <button class="drawer-close" id="drawer-close" type="button" aria-label="Close the course menu">
+              <svg viewBox="0 0 14 14" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M3 3l8 8M11 3l-8 8" />
+              </svg>
+            </button>
+          </div>
+
+          <nav class="course" id="course-nav"></nav>
+
+          <section class="card progress" id="progress-panel"></section>
+
+          <div class="drawer-foot">
+            <div class="about" id="about">
+              <div class="about__pop" id="about-pop" role="dialog" aria-label="About the developer" hidden>
+                <div class="about__head">
+                  <div class="about__name">Md. Tareq Hasan</div>
+                  <div class="about__role">Backend Developer · Java &amp; Spring Boot</div>
+                </div>
+                <p class="about__bio">Secure, scalable REST APIs with Java 21 &amp; Spring Boot 3 — deployed live with Docker, PostgreSQL, Nginx and HTTPS. CSE student at Comilla University.</p>
+                <div class="about__chips">
+                  <span>Java 21</span><span>Spring Boot 3</span><span>Docker</span><span>PostgreSQL</span><span>Nginx</span><span>HTTPS</span>
+                </div>
+                <a class="about__link" href="https://md-tareq-hasan-portfolio.vercel.app/" target="_blank" rel="noopener">Visit portfolio ↗</a>
+              </div>
+              <button class="lang__btn drawer-lang about__btn" id="about-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21v-1a7 7 0 0 1 14 0v1" />
+                </svg>
+                <span id="about-btn-label">About me</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+        <!-- --------------------------- Main --------------------------- -->
+        <main class="main" id="main">
+          <!-- ---------------------------- Home ---------------------------- -->
+          <section class="view active" id="view-home">
+            <div class="wrap">
+              <div class="hero">
+                <div class="hero-grid">
+                  <div>
+                    <span class="eyebrow is-quiet">Interactive courses</span>
+                    <h1 id="hero-title">Learn it the way it actually works</h1>
+                    <p class="hero-lede" id="hero-lede"></p>
+                    <div class="hero-cta">
+                      <button class="btn btn-pop" id="cta-primary" type="button">Pick a topic</button>
+                      <button class="btn btn-ghost" id="cta-secondary" type="button">Browse all courses</button>
+                    </div>
+                    <div class="hero-stats" id="hero-stats"></div>
+                  </div>
+
+                  <div class="hero-panel" id="hero-panel"></div>
+                </div>
+              </div>
+
+              <!-- What do I want to learn? -->
+              <section class="picker" id="picker">
+                <div class="picker-head">
+                  <h2 id="picker-title">What do you want to learn?</h2>
+                  <p id="picker-sub"></p>
+                </div>
+                <div class="picker-grid" id="picker-grid"></div>
+              </section>
+
+              <!-- All courses -->
+              <section class="section" id="courses">
+                <div class="section-head">
+                  <h2 id="courses-title">All courses</h2>
+                  <p id="courses-sub"></p>
+                </div>
+                <div class="course-grid" id="course-grid"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- -------------------------- Practice -------------------------- -->
+          <section class="view" id="view-practice"></section>
+
+          <!-- ------------------------- Blueprints ------------------------- -->
+          <section class="view" id="view-blueprints">
+            <div class="sd-hub"><div class="pg" id="blueprint-hub"></div></div>
+          </section>
+
+          <!-- ------------------------ Cheatsheets ------------------------ -->
+          <section class="view" id="view-cheatsheets">
+            <div class="sd-hub"><div class="pg" id="cheatsheet-hub"></div></div>
+          </section>
+
+          <!-- --------------------------- Course --------------------------- -->
+          <section class="view" id="view-course">
+            <div class="wrap">
+              <div class="course-head" id="course-head"></div>
+              <div id="course-body"></div>
+            </div>
+          </section>
+
+          <!-- --------------------------- Lesson --------------------------- -->
+          <section class="view" id="view-lesson">
+            <div class="lesson-shell">
+              <!-- Center column -->
+              <div class="sheet" id="lesson-sheet">
+                <div class="lesson-head" id="lesson-head"></div>
+
+                <section class="card stage" id="stage">
+                  <div class="stage__hud" id="stage-hud"></div>
+
+                  <div class="stage__tools">
+                    <button class="tool tool--fit" id="fit" type="button" title="Back to the whole diagram (0)" hidden>
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                        <path d="M11 8v6M8 11h6" />
+                      </svg>
+                      <span>Fit</span>
+                    </button>
+                    <button class="tool" id="replay" type="button" title="Replay this step (R)">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      <span>Replay</span>
+                    </button>
+                    <button class="tool" id="pause" type="button" title="Pause traffic (Space)">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="14" y="3" width="5" height="18" rx="1" />
+                        <rect x="5" y="3" width="5" height="18" rx="1" />
+                      </svg>
+                      <span>Pause</span>
+                    </button>
+                    <button class="tool tool--expand" id="expand" type="button" title="Full screen" aria-label="Show the diagram full screen">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6" />
+                        <path d="m21 3-7 7" />
+                        <path d="m3 21 7-7" />
+                        <path d="M9 21H3v-6" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="stage__canvas" id="stage-canvas"></div>
+                  <div class="stage__legend" id="stage-legend"></div>
+                  <div class="stage__step" id="stage-step">
+                    <button class="btn-ghost" id="fs-back" type="button" aria-label="Back">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                    </button>
+                    <div class="stage__step-text"><small id="fs-count"></small><b id="fs-title"></b></div>
+                    <button class="btn-pop btn-next" id="fs-next" type="button"><span class="btn-next__label">Next</span>
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                    </button>
+                  </div>
+                  <div class="stage__turn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M12 18h.01" /></svg>
+                    <span>Turn sideways for a bigger view</span>
+                  </div>
+                </section>
+
+                <section class="card timeline" id="timeline"></section>
+                <footer class="lesson-progress-foot" id="lesson-progress-foot"></footer>
+              </div>
+
+              <!-- Right rail -->
+              <aside class="rail" aria-label="Step explanation">
+                <section class="card guide" id="guide"></section>
+                <section class="card goals" id="goals"></section>
+              </aside>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="site-credit">
+        <span class="site-credit__brand">Tareq&rsquo;s CurioLab</span>
+        <span>Developed by <a href="https://md-tareq-hasan-portfolio.vercel.app/" target="_blank" rel="noopener">Md. Tareq Hasan</a></span>
+      </footer>
+    </div>
+
+    <!-- ============================ Search ============================ -->
+    <div class="sx" id="search-overlay" hidden>
+      <div class="sx__backdrop" id="search-backdrop"></div>
+      <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search">
+        <div class="sx__bar">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.6" />
+            <path d="M10.4 10.4L14 14" stroke-linecap="round" />
+          </svg>
+          <input class="sx__input" id="search-input" type="text" autocomplete="off" placeholder="Search lessons &amp; concepts…" aria-label="Search lessons and concepts" />
+          <button class="sx__clear" id="search-clear" type="button" aria-label="Clear search">Esc</button>
+        </div>
+        <div class="sx__main">
+          <ul class="sx__list" id="search-results"></ul>
+          <p class="sx__empty" id="search-empty" hidden>
+            <span class="sx__empty-title">No matches</span>
+            Try a different word, or ask the assistant.
+          </p>
+        </div>
+        <div class="sx__foot">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+          <span><kbd>Enter</kbd> to open</span>
+          <span><kbd>Esc</kbd> to close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ Chatbot ============================ -->
+    <button class="chat-fab" id="chat-fab" type="button" aria-label="Open the assistant">
+      <span class="pulse" aria-hidden="true"></span>
+      <span id="chat-fab-label">Ask</span>
+    </button>
+
+    <div class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+      <div class="chat-head">
+        <span class="chat-avatar" aria-hidden="true">?</span>
+        <span class="who">
+          <b id="chat-title">Ask anything</b>
+          <span id="chat-sub">A guide that knows every lesson</span>
+        </span>
+        <button class="btn btn-ghost btn-icon" id="chat-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 3l8 8M11 3l-8 8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+      <div class="chat-suggest" id="chat-suggest"></div>
+
+      <form class="chat-input" id="chat-form">
+        <input
+          id="chat-input-field"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask about any topic…"
+          aria-label="Your question"
+        />
+        <button class="btn btn-primary btn-sm" type="submit" aria-label="Send">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 8l12-6-5 6 5 6z" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <noscript>
+      <div style="padding: 24px; text-align: center">
+        <p>This site needs JavaScript to run the interactive diagrams.</p>
+        <p>Please enable JavaScript and reload the page.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

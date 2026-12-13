@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Designed to Learn — base design system
+   Tokens are carried over verbatim from the source courses' compiled CSS
+   (light "Paper" and dark "Midnight"), so the merged site looks exactly
+   like the four originals. Mono is kept for labels and data; a bold
+   geometric sans carries the headings, as in the reference screenshots.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #f4ebe0;
+  --paper-2: #f7efe4;
+  --sheet: #f9f2e8;
+  --card: #f8f0e6;
+  --card-2: #f6eee3;
+
+  /* Lines */
+  --line: #ddd3c5;
+  --line-soft: #e6ddd0;
+  --line-strong: #c6bbac;
+
+  /* Ink */
+  --edge: #46413b;
+  --ink: #1d1b18;
+  --ink-2: #34302b;
+  --muted: #6f6961;
+  --muted-2: #8b847a;
+
+  /* Accent tiles */
+  --green: #cfe3b2;
+  --green-2: #b2d491;
+  --green-3: #7fc278;
+  --green-tile: #e8efd9;
+  --green-tile-line: #c9d6b3;
+  --violet: #e7ddf5;
+  --violet-tile: #ebe3f1;
+  --violet-tile-line: #d5c8e2;
+  --orange: #fcdcbd;
+  --mint: #dff0de;
+  --rust: #d0683a;
+  --rust-2: #d97a4f;
+
+  /* Diagram strokes */
+  --stroke: #1d1b18;
+  --stroke-2: #34302b;
+  --stroke-on: #1d1b18;
+  --stroke-hi: #1d1b18;
+  --dot-edge: #1d1b18;
+  --wire: #1d1b18;
+
+  /* Shadows — hard offset, no blur (the signature) */
+  --drop: #1d1b18;
+  --drop-2: #34302b;
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 0 rgba(0, 0, 0, 0.09),
+    0 10px 22px -16px rgba(0, 0, 0, 0.38);
+  --radius: 12px;
+
+  /* Tone set for accents (text-safe) */
+  --tone-red: #c0392b;
+  --tone-red-ink: #7a2019;
+  --tone-green: #2f8f40;
+  --tone-green-ink: #245c2f;
+  --tone-amber: #a5650c;
+  --tone-amber-ink: #6b3f05;
+  --tone-violet: #5a43a6;
+  --tone-violet-ink: #3c2b72;
+  --tone-blue: #1f63a0;
+  --tone-blue-ink: #143f68;
+  --tone-orange: #b8602f;
+  --tone-orange-ink: #74391a;
+
+  /* Chapter dot palette — sand, red, green, blue, amber, violet, ink */
+  --dot-sand: #f6e6c9;
+  --dot-red: #f8d5cf;
+  --dot-blue: #d6e5f6;
+  --dot-amber: #fbe5bd;
+  --dot-violet: #e7ddf5;
+  --dot-ink: #1d1b18;
+
+  --font: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  --font-display: "Space Grotesk", "Inter", "Noto Sans Bengali", "Segoe UI",
+    system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --dur: 240ms;
+  --ease: cubic-bezier(0.32, 0.72, 0.28, 1);
+  --ease-2: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0b0c11;
+  --paper-2: #101116;
+  --sheet: #111318;
+  --card: #121419;
+  --card-2: #0f1015;
+
+  --line: #23262d;
+  --line-soft: #1b1d23;
+  --line-strong: #343740;
+
+  --edge: #9a9da6;
+  --ink: #f2f3f5;
+  --ink-2: #d3d6dc;
+  --muted: #9699a3;
+  --muted-2: #777a85;
+
+  --green: #1a3320;
+  --green-2: #3f9a4d;
+  --green-3: #62d26f;
+  --green-tile: #13231a;
+  --green-tile-line: #2c5334;
+  --violet: #2a2543;
+  --violet-tile: #1b192b;
+  --violet-tile-line: #3f3961;
+  --orange: #382a1c;
+  --mint: #15281c;
+  --rust: #e8834d;
+  --rust-2: #f0935f;
+
+  --stroke: #6a6e7b;
+  --stroke-2: #5a5e6a;
+  --stroke-on: #62d26f;
+  --stroke-hi: #a9adb8;
+  --dot-edge: #0b0c11;
+  --wire: #dfe2e8;
+
+  --drop: #0000008c;
+  --drop-2: #0006;
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 0 rgba(0, 0, 0, 0.4),
+    0 10px 22px -16px rgba(0, 0, 0, 0.8);
+
+  --tone-red: #ef6a61;
+  --tone-red-ink: #ffb1aa;
+  --tone-green: #62d26f;
+  --tone-green-ink: #b6edba;
+  --tone-amber: #e3ae3c;
+  --tone-amber-ink: #f6d58f;
+  --tone-violet: #9d88e2;
+  --tone-violet-ink: #d5caff;
+  --tone-blue: #5b9fe0;
+  --tone-blue-ink: #b7d7f8;
+  --tone-orange: #e8834d;
+  --tone-orange-ink: #ffc8a4;
+
+  --dot-sand: #27210f;
+  --dot-red: #2c1619;
+  --dot-blue: #17263a;
+  --dot-amber: #2b2313;
+  --dot-violet: #1b192b;
+  --dot-ink: #f2f3f5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* Theme flip must not animate on first paint */
+html.no-transition,
+html.no-transition * {
+  transition: none !important;
+}
+
+::selection {
+  background: var(--green-2);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green-3);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbars — quiet, in-theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Display type — bold geometric sans for headings
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+.title,
+.brand__name,
+.hero h1,
+.picker-head h2,
+.section-head h2,
+.course-body h3,
+.guide__title,
+.sheet h1,
+.sheet h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.eyebrow.is-quiet {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared primitives
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--pop-shadow);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2.5px 3.5px 0 var(--drop);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--drop);
+}
+
+.btn-primary {
+  background: var(--green-3);
+  border-color: var(--edge);
+  color: #12240f;
+}
+
+.btn-primary:hover {
+  background: var(--green-2);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  color: #12240f;
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+.btn-ghost:hover {
+  background: var(--card-2);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.btn-icon {
+  padding: 7px;
+  min-width: 34px;
+}
+
+/* The green "pop" button from the source courses */
+.btn-pop {
+  background: var(--green);
+  border: 1.5px solid var(--stroke-on);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--pop-shadow);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.btn-pop:active {
+  box-shadow: none;
+  transform: translate(1px, 1.5px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  background: var(--card-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--green-3);
+  color: #12240f;
+  border-radius: 0 0 10px 10px;
+  font-weight: 700;
+  transition: top var(--dur) var(--ease);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body[data-reduced-motion="true"] *,
+body[data-reduced-motion="true"] *::before,
+body[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

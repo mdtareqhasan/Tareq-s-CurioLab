@@ -1,0 +1,16 @@
+{
+  "name": "designed-to-learn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four interactive courses — system design, cryptography, electronics and household wiring — with animated step-through diagrams. Free, and in Bangla.",
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 8777",
+    "test": "node --experimental-vm-modules tests/check.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:all": "npm run test && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
