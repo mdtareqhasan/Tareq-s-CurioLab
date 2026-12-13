@@ -242,15 +242,15 @@ const dictionaries = {
     "chat.send": "Send",
     "chat.open": "Ask",
     "chat.greeting":
-      "Hi! I know every lesson across all four courses. Ask me to explain a concept, suggest where to start, or point you at a specific lesson.",
+      "Hi! I know every lesson across both courses. Ask me to explain a concept, suggest where to start, or point you at a specific lesson.",
     "chat.suggest1": "Where should I start?",
     "chat.suggest2": "Explain load balancing",
-    "chat.suggest3": "What is a capacitor?",
-    "chat.suggest4": "How does an RCD work?",
+    "chat.suggest3": "How does RSA work?",
+    "chat.suggest4": "What is quantum computing?",
     "chat.notfound":
-      "I don't have that one. Try asking about a topic from one of the four courses, or ask me to explain one of the lessons.",
+      "I don't have that one. Try asking about a topic from one of the two courses, or ask me to explain one of the lessons.",
 
-    "footer.built": "Four courses, one place.",
+    "footer.built": "Two courses, one place.",
     "footer.donate": "Everything here is free. No accounts, no tracking.",
   },
 
@@ -358,15 +358,15 @@ const dictionaries = {
     "chat.send": "পাঠান",
     "chat.open": "জিজ্ঞাসা",
     "chat.greeting":
-      "হ্যালো! চারটি কোর্সের প্রতিটি লেসন আমি জানি। কোনো ধারণা ব্যাখ্যা করতে বলুন, শুরু কোথায় করবেন তা বলতে পারি, কিংবা নির্দিষ্ট লেসনে পাঠিয়ে দিতে পারি।",
+      "হ্যালো! দুটো কোর্সের প্রতিটি লেসন আমি জানি। কোনো ধারণা ব্যাখ্যা করতে বলুন, শুরু কোথায় করবেন তা বলতে পারি, কিংবা নির্দিষ্ট লেসনে পাঠিয়ে দিতে পারি।",
     "chat.suggest1": "আমি কোথা থেকে শুরু করব?",
     "chat.suggest2": "লোড ব্যালান্সিং ব্যাখ্যা করো",
-    "chat.suggest3": "ক্যাপাসিটর কী?",
-    "chat.suggest4": "আরসিডি কীভাবে কাজ করে?",
+    "chat.suggest3": "RSA কীভাবে কাজ করে?",
+    "chat.suggest4": "কোয়ান্টাম কম্পিউটিং কী?",
     "chat.notfound":
-      "এটি আমার জানা নেই। চারটি কোর্সের কোনো বিষয় নিয়ে জিজ্ঞাসা করুন, অথবা কোনো লেসন ব্যাখ্যা করতে বলুন।",
+      "এটি আমার জানা নেই। দুটো কোর্সের কোনো বিষয় নিয়ে জিজ্ঞাসা করুন, অথবা কোনো লেসন ব্যাখ্যা করতে বলুন।",
 
-    "footer.built": "চারটি কোর্স, এক জায়গায়।",
+    "footer.built": "দুটো কোর্স, এক জায়গায়।",
     "footer.donate": "এখানে সবকিছু ফ্রি। কোনো অ্যাকাউন্ট নেই, কোনো ট্র্যাকিং নেই।",
   },
 };

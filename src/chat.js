@@ -226,15 +226,15 @@ const KB = [
     id: "course-list",
     topics: ["courses", "what courses", "list"],
     match: ["what courses", "list courses", "which courses", "available courses", "show me courses"],
-    en: "There are four courses here:\n\n- **System Design** — how big systems stay up, from load balancing to consensus\n- **Well-Kept Secrets** — ciphers, HTTPS, Bitcoin, AI and quantum, and what breaks them\n- **Electronics 101** — components, circuits and the maths behind them\n- **How It's Wired** — household wiring, the distribution board, motors and solar\n\nTell me which one interests you and I will point you at the right first lesson.",
-    bn: "এখানে চারটি কোর্স আছে:\n\n- **সিস্টেম ডিজাইন** — লোড ব্যালান্সিং থেকে কনসেনসাস পর্যন্ত, বড় সিস্টেম টিকে থাকে কীভাবে\n- **ওয়েল-কেপ্ট সিক্রেটস** — সাইফার, HTTPS, বিটকয়েন, AI ও কোয়ান্টাম, এবং কী কী ভেঙে পড়ে\n- **ইলেকট্রনিক্স ১০১** — কম্পোনেন্ট, সার্কিট ও পেছনের গণিত\n- **হাউ-ইটস ওয়ায়ার্ড** — বাড়ির ওয়্যারিং, ডিস্ট্রিবিউশন বোর্ড, মোটর ও সোলার\n\nকোনটি আপনার ভালো লাগছে বলুন, আমি প্রথম লেসনটি দেখিয়ে দেব।",
+    en: "There are two courses here:\n\n- **System Design** — how big systems stay up, from load balancing to consensus\n- **Cryptography & Digital Security** — ciphers, HTTPS, Bitcoin, AI and quantum, and what breaks them\n\nTell me which one interests you and I will point you at the right first lesson.",
+    bn: "এখানে দুটি কোর্স আছে:\n\n- **সিস্টেম ডিজাইন** — লোড ব্যালান্সিং থেকে কনসেনসাস পর্যন্ত, বড় সিস্টেম টিকে থাকে কীভাবে\n- **ক্রিপ্টোগ্রাফি ও ডিজিটাল নিরাপত্তা** — সাইফার, HTTPS, বিটকয়েন, AI ও কোয়ান্টাম, এবং কী কী ভেঙে পড়ে\n\nকোনটি আপনার ভালো লাগছে বলুন, আমি প্রথম লেসনটি দেখিয়ে দেব।",
   },
   {
     id: "help",
     topics: ["help", "what can you do", "commands"],
     match: ["what can you do", "help me", "how do you work", "what are you", "commands", "options"],
-    en: "I know every lesson in all four courses. Try asking me:\n\n- **\"Where should I start?\"** — a recommended starting point\n- **\"Explain load balancing\"** — or any other topic\n- **\"What is a capacitor?\"** — an electronics question\n- **\"How does an RCD work?\"** — a wiring question\n\nI also know the full lesson list, so ask for one and I will link straight to it.",
-    bn: "চারটি কোর্সের প্রতিটি লেসন আমি জানি। চেষ্টা করুন:\n\n- **\"আমি কোথা থেকে শুরু করব?\"** — প্রস্তাবিত শুরুর বিন্দু\n- **\"লোড ব্যালান্সিং ব্যাখ্যা করো\"** — বা অন্য যেকোনো বিষয়\n- **\"ক্যাপাসিটর কী?\"** — ইলেকট্রনিক্সের প্রশ্ন\n- **\"আরসিডি কীভাবে কাজ করে?\"** — ওয়্যারিংয়ের প্রশ্ন\n\nসম্পূর্ণ লেসন তালিকাও আমি জানি, তাই যেটা চান বলুন — সরাসরি লিঙ্ক দিয়ে দেব।",
+    en: "I know every lesson in both courses. Try asking me:\n\n- **\"Where should I start?\"** — a recommended starting point\n- **\"Explain load balancing\"** — or any other topic\n- **\"How does RSA work?\"** — a cryptography question\n\nI also know the full lesson list, so ask for one and I will link straight to it.",
+    bn: "দুটো কোর্সের প্রতিটি লেসন আমি জানি। চেষ্টা করুন:\n\n- **\"আমি কোথা থেকে শুরু করব?\"** — প্রস্তাবিত শুরুর বিন্দু\n- **\"লোড ব্যালান্সিং ব্যাখ্যা করো\"** — বা অন্য যেকোনো বিষয়\n- **\"RSA কীভাবে কাজ করে?\"** — ক্রিপ্টোগ্রাফির প্রশ্ন\n\nসম্পূর্ণ লেসন তালিকাও আমি জানি, তাই যেটা চান বলুন — সরাসরি লিঙ্ক দিয়ে দেব।",
   },
 ];
 
@@ -655,8 +655,8 @@ export function answer(question, lang = "en") {
   // 5. Nothing matched
   return {
     text: bn
-      ? "এটি আমার জানা নেই। চারটি কোর্সের কোনো বিষয় নিয়ে জিজ্ঞাসা করুন — যেমন \"লোড ব্যালান্সিং\", \"ক্যাপাসিটর\", \"আরসিডি\" — অথবা বলুন \"আমি কোথা থেকে শুরু করব\"।"
-      : "I don't have that one yet. Try asking about something from the four courses — \"load balancing\", \"capacitor\", \"RCD\" — or just ask me \"where should I start?\".",
+      ? "এটি আমার জানা নেই। দুটো কোর্সের কোনো বিষয় নিয়ে জিজ্ঞাসা করুন — যেমন \"লোড ব্যালান্সিং\", \"RSA\", \"কোয়ান্টাম\" — অথবা বলুন \"আমি কোথা থেকে শুরু করব\"।"
+      : "I don't have that one yet. Try asking about something from the two courses — \"load balancing\", \"RSA\", \"quantum\" — or just ask me \"where should I start?\".",
   };
 }
 
@@ -666,15 +666,15 @@ export function suggestions(lang = "en") {
     return [
       "আমি কোথা থেকে শুরু করব?",
       "লোড ব্যালান্সিং ব্যাখ্যা করো",
-      "ক্যাপাসিটর কী?",
-      "আরসিডি কীভাবে কাজ করে?",
+      "RSA কীভাবে কাজ করে?",
+      "কোয়ান্টাম কম্পিউটিং কী?",
     ];
   }
   return [
     "Where should I start?",
     "Explain load balancing",
-    "What is a capacitor?",
-    "How does an RCD work?",
+    "How does RSA work?",
+    "What is quantum computing?",
   ];
 }
 
